@@ -20,7 +20,11 @@
 :root{--bg:#fbf6ee;--bg2:#f6eee2;--panel:#fff;--head:#5b3417;--ink:#3b2a1e;--mute:#8a735f;--dim:#b59f88;--line:#efe2d1;--c1:#c98545;--c2:#8c4f22;--c3:#6b3a17;
   --ok:#2f7a4a;--okb:#e6f4ea;--warn:#a4651f;--warnb:#fff3e0;--bad:#a84a32;--badb:#fbe9e4;
   --round:'Fredoka',sans-serif;--sans:'DM Sans',sans-serif;--mono:'JetBrains Mono',monospace;
-  --shadow:0 24px 50px -34px rgba(91,52,23,.45);--side:250px;--tick:34px}
+  --shadow:0 24px 50px -34px rgba(91,52,23,.45);--side:250px;--tick:0px}
+.ticker{display:none!important}
+.ca-card{padding:26px;display:flex;flex-direction:column;gap:14px;align-items:flex-start}
+.ca-card .ca{font:600 14px var(--mono);word-break:break-all;color:var(--head);background:#fbefe1;border-radius:12px;padding:12px 14px;cursor:pointer;width:100%;box-sizing:border-box}
+.ca-card .row{display:flex;gap:8px;flex-wrap:wrap}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;font:400 15px/1.55 var(--sans);color:var(--ink);background:var(--bg);overflow-x:hidden;-webkit-font-smoothing:antialiased}
@@ -374,21 +378,17 @@ body:not(.ready) aside{transition:none!important}
   <div class="logo-sub">Holder growth engine · Solana</div>
   <nav id="nav">
     <a href="#/" data-r=""><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M8.5 9.5a4 4 0 0 1 3-2"/></svg>Home</a>
-    <a href="#/launch" data-r="launch"><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.5 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg>Launch</a>
-    <a href="#/explore" data-r="explore"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg>Explore</a>
-    <a href="#/network" data-r="network"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="2.5"/><circle cx="5" cy="6" r="2"/><circle cx="19" cy="6" r="2"/><circle cx="5" cy="18" r="2"/><circle cx="19" cy="18" r="2"/><path d="M6.6 7.3l3.6 3M17.4 7.3l-3.6 3M6.6 16.7l3.6-3M17.4 16.7l-3.6-3"/></svg>Holder Network</a>
-    <a href="#/leaderboard" data-r="leaderboard"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 10h18M9 4v16"/></svg>Leaderboard</a>
     <a href="#/how" data-r="how"><svg viewBox="0 0 24 24"><path d="M3 19c3-1 5-5 9-7s7-1 9-4"/><circle cx="15" cy="7" r="3"/></svg>How it works</a>
+    <a href="https://solscan.io/account/Bm33bmtfDYM9uWurynNSrv2zx2Jf8vmodYwRuVG2SYbP" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg>Watch the ball</a>
   </nav>
-  <a class="btn pri" href="#/register">Register coin</a>
+  <a class="btn pri" href="https://pump.fun/coin/FdERYPzb4woQKie8SCfoXHtTHQzaERwmDcZffSrHpump" target="_blank" rel="noopener">Buy on pump.fun</a>
   <div class="side-foot"><span class="pb"></span><span class="pb"></span><span class="pb"></span></div>
 </aside>
 
 <a class="mobile-logo" href="#/"><span class="pb"></span>poopball</a>
 <div class="topr">
-  <span class="pill demo">demo · simulated data</span>
-  <button class="pill" id="caBtn" title="Copy contract address">CA: soon <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M5 16H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h11a1 1 0 0 1 1 1v1"/></svg></button>
-  <button class="pill x" id="xBtn" aria-label="X"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M18.2 2H21.5l-7.2 8.2L22.8 22h-6.6l-5.2-6.8L5 22H1.7l7.7-8.8L1.3 2h6.8l4.7 6.2zm-1.2 18h1.8L7.1 3.9H5.1z"/></svg></button>
+  <button class="pill" id="caBtn" title="Copy contract address">CA: FdER…pump <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M5 16H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h11a1 1 0 0 1 1 1v1"/></svg></button>
+  <button class="pill x" id="xBtn" aria-label="X" style="display:none"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M18.2 2H21.5l-7.2 8.2L22.8 22h-6.6l-5.2-6.8L5 22H1.7l7.7-8.8L1.3 2h6.8l4.7 6.2zm-1.2 18h1.8L7.1 3.9H5.1z"/></svg></button>
   <button class="pill x burger" id="burger" aria-label="Menu"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
 </div>
 
@@ -397,38 +397,42 @@ body:not(.ready) aside{transition:none!important}
 <section class="page" data-page="">
   <div class="hero">
     <div>
-      <span class="eyebrow">Holder growth engine · Solana</span>
+      <span class="eyebrow">Live on Solana · pump.fun</span>
       <h1>Feed it fees. It poops holders.</h1>
-      <p class="lead">Your creator fees feed the pet. It buys your coin and poops it into active Solana traders who don't hold it yet. New holders trade, trades make fees, fees make a fatter ball. That's the poopball effect.</p>
-      <div class="tagline">More volume · more wallets · more holders</div>
+      <p class="lead">poopball's creator fees feed the ball. It buys poopball and poops a tiny piece into active Solana traders who don't hold it yet. New holders trade, trades make fees, fees make a fatter ball.</p>
+      <div class="tagline">Snowballs are cute. Snow melts. Poop doesn't.</div>
       <div class="ctas">
-        <a class="btn pri" href="#/register">Start your poopball</a>
-        <a class="btn alt" href="#/launch">Launch a coin</a>
+        <a class="btn pri" href="https://pump.fun/coin/FdERYPzb4woQKie8SCfoXHtTHQzaERwmDcZffSrHpump" target="_blank" rel="noopener">Buy on pump.fun</a>
+        <a class="btn alt" href="https://solscan.io/account/Bm33bmtfDYM9uWurynNSrv2zx2Jf8vmodYwRuVG2SYbP" target="_blank" rel="noopener">Watch the ball</a>
         <a class="btn ghost" href="#/how">How it rolls →</a>
       </div>
-      <div class="checks"><span>Verified on-chain</span><span>No sign-ups, no claims</span><span>One drop per wallet</span></div>
+      <div class="checks"><span>Every buy and drop on Solscan</span><span>No sign-ups, no claims</span><span>One drop per wallet</span></div>
     </div>
-    <div class="card counter">
+    <div class="card ca-card">
       <span class="pb" id="heroBall"></span>
-      <div>
-        <div class="k">Holders pooped out so far</div>
-        <b id="cTotal">0</b>
-        <div class="sm">live · wallets that got a drop, all coins</div>
+      <div class="k">Contract address</div>
+      <div class="ca" id="caFull" title="Click to copy">FdERYPzb4woQKie8SCfoXHtTHQzaERwmDcZffSrHpump</div>
+      <div class="row">
+        <a class="btn pri" href="https://pump.fun/coin/FdERYPzb4woQKie8SCfoXHtTHQzaERwmDcZffSrHpump" target="_blank" rel="noopener">pump.fun</a>
+        <a class="btn ghost" href="https://dexscreener.com/solana/FdERYPzb4woQKie8SCfoXHtTHQzaERwmDcZffSrHpump" target="_blank" rel="noopener">Chart</a>
+        <a class="btn ghost" href="https://solscan.io/account/Bm33bmtfDYM9uWurynNSrv2zx2Jf8vmodYwRuVG2SYbP" target="_blank" rel="noopener">The ball's wallet</a>
       </div>
+      <div class="sm">The ball's wallet gets the creator fees. Every buy and every drop it makes is public on Solscan.</div>
+      <b id="cTotal" hidden>0</b>
     </div>
   </div>
 
   <div class="card scene">
     <div class="stage" data-scene></div>
     <div class="steps4">
-      <div><div class="top"><span class="num">01</span><span class="ic">📋</span></div><h4>Register</h4><p>Paste your pump.fun CA. Get a fee wallet.</p></div>
-      <div><div class="top"><span class="num">02</span><span class="ic">🍽️</span></div><h4>Feed</h4><p>Creator fees flow into that wallet.</p></div>
-      <div><div class="top"><span class="num">03</span><span class="ic">💩</span></div><h4>Poop</h4><p>100% of the fees buy your coin.</p></div>
+      <div><div class="top"><span class="num">01</span><span class="ic">📈</span></div><h4>Trade</h4><p>Every trade pays a creator fee.</p></div>
+      <div><div class="top"><span class="num">02</span><span class="ic">🍽️</span></div><h4>Feed</h4><p>The fees land in the ball's wallet.</p></div>
+      <div><div class="top"><span class="num">03</span><span class="ic">💩</span></div><h4>Poop</h4><p>The fees buy poopball.</p></div>
       <div><div class="top"><span class="num">04</span><span class="ic">🎯</span></div><h4>Pick up</h4><p>One drop per new wallet. No claims.</p></div>
     </div>
   </div>
 
-  <div class="tiles">
+  <div class="tiles" style="display:none">
     <div class="card tile hot"><span>Wallets picked up</span><b id="tWallets">0</b></div>
     <div class="card tile"><span>Coins registered</span><b id="tCoins">0</b></div>
     <div class="card tile"><span>Tokens dropped</span><b id="tTokens">0</b></div>
@@ -462,7 +466,7 @@ body:not(.ready) aside{transition:none!important}
     </div>
   </div>
 
-  <div class="sec">
+  <div class="sec" style="display:none">
     <div class="sechead"><div><span class="num">03</span><h2 style="margin-top:12px">Live from the slope</h2></div><a class="link" href="#/network">Holder network →</a></div>
     <div class="card feed" id="feed"></div>
   </div>
@@ -470,19 +474,19 @@ body:not(.ready) aside{transition:none!important}
   <div class="sec">
     <div class="sechead"><div><h2>Four steps, then it rolls itself</h2></div><a class="link" href="#/how">Full mechanics →</a></div>
     <div class="stepgrid">
-      <div class="card"><span class="num">01</span><h4>Register</h4><p>Paste your pump.fun contract address. poopball makes a dedicated fee wallet just for your coin.</p></div>
-      <div class="card"><span class="num">02</span><h4>Feed it</h4><p>Add that wallet to pump.fun creator-fee sharing, or send SOL to it. Fees are the food.</p></div>
-      <div class="card"><span class="num">03</span><h4>It poops</h4><p>Deposits buy your coin on its bonding curve, or through Jupiter after it graduates. That's the ball.</p></div>
-      <div class="card"><span class="num">04</span><h4>Picks up wallets</h4><p>Tokens go to active traders who don't hold your coin yet. One drop per wallet, ever.</p></div>
+      <div class="card"><span class="num">01</span><h4>People trade</h4><p>Every buy and sell of poopball on pump.fun pays a creator fee.</p></div>
+      <div class="card"><span class="num">02</span><h4>The ball eats</h4><p>The creator fees go to the ball's own wallet. Fees are the food.</p></div>
+      <div class="card"><span class="num">03</span><h4>It poops</h4><p>The fees buy poopball on pump.fun. That's the ball.</p></div>
+      <div class="card"><span class="num">04</span><h4>Picks up wallets</h4><p>A tiny piece goes to active traders who don't hold poopball yet. One drop per wallet, ever.</p></div>
     </div>
   </div>
 
-  <div class="sec">
+  <div class="sec" style="display:none">
     <div class="sechead"><div><span class="num">04</span><h2 style="margin-top:12px">Poopballs rolling</h2></div><a class="link" href="#/explore">All coins →</a></div>
     <div class="coins" id="homeCoins"></div>
   </div>
 
-  <div class="sec">
+  <div class="sec" style="display:none">
     <span class="num">05</span>
     <div class="sm" style="margin:10px 0 0">Lookup · is your wallet in the index</div>
     <div class="card look" style="margin-top:14px">
@@ -625,15 +629,15 @@ body:not(.ready) aside{transition:none!important}
 <section class="page" data-page="how">
   <span class="eyebrow">How it works</span>
   <h1>Small poop. Big ball.</h1>
-  <p class="lead">poopball turns a coin's creator fees into a steady stream of tiny token drops to active Solana traders who don't hold it yet. Recipients don't connect, sign up or claim anything. Each new holder can bring trades, trades bring fees, and fees roll the next, bigger round.</p>
+  <p class="lead">poopball turns its own creator fees into a steady stream of tiny drops to active Solana traders who don't hold it yet. Recipients don't connect, sign up or claim anything. Each new holder can bring trades, trades bring fees, and fees roll the next, bigger round.</p>
 
   <div class="sec why" style="margin-top:40px">
     <div>
       <span class="num">00</span><div class="eyebrow" style="margin-top:12px">Why it compounds</div><h2>The loop</h2>
       <div class="loopcards" style="margin-top:16px">
-        <div class="card"><span class="num">01</span><h4>Volume makes fees</h4><p>Every buy and sell of your coin pays a creator fee on pump.fun. You point those fees at your poopball wallet.</p></div>
-        <div class="card"><span class="num">02</span><h4>Fees make holders</h4><p>The pet spends the fees on your coin and spreads it across active wallets that never held it.</p></div>
-        <div class="card"><span class="num">03</span><h4>Holders make volume</h4><p>A wallet holding your coin sees it in its portfolio. Some of those people look, trade and share.</p></div>
+        <div class="card"><span class="num">01</span><h4>Volume makes fees</h4><p>Every buy and sell of poopball pays a creator fee on pump.fun, and those fees go to the ball's wallet.</p></div>
+        <div class="card"><span class="num">02</span><h4>Fees make holders</h4><p>The ball spends the fees on poopball and spreads it across active wallets that never held it.</p></div>
+        <div class="card"><span class="num">03</span><h4>Holders make volume</h4><p>A wallet holding poopball sees it in its portfolio. Some of those people look, trade and share.</p></div>
         <div class="card"><span class="num">04</span><h4>Volume makes bigger rounds</h4><p>More volume, more fees, a bigger next round. Each lap reaches wallets the last one never did.</p></div>
       </div>
       <div class="honestbox"><b>Honest poop</b><p>The loop only turns while people trade. Recipients can sell, and nothing guarantees volume, price or holders. poopball makes the mechanism automatic and checkable, not the outcome.</p></div>
@@ -649,23 +653,23 @@ body:not(.ready) aside{transition:none!important}
   <div class="sec">
     <span class="num">02</span><div class="eyebrow" style="margin-top:12px">The mechanics</div><h2>Step by step</h2>
     <div class="mech" style="margin-top:16px">
-      <div class="card"><span class="num">01</span><h4>Register your coin</h4><p>Paste the pump.fun contract address. poopball checks on-chain that it's a SOL-paired pump.fun coin with no freeze authority, reads its name and logo, and makes a dedicated fee wallet. Its key is generated and encrypted on the server and never shown to anyone.</p></div>
-      <div class="card"><span class="num">02</span><h4>Feed it: route your creator fees</h4><p>Add the fee wallet as a shareholder in pump.fun's creator-fee sharing, or send SOL to it directly. Only the coin's creator can do either, poopball can't redirect fees by itself. The first 0.02 SOL stays in the wallet as a reserve for network fees.</p></div>
-      <div class="card"><span class="num">03</span><h4>It eats: poopball buys your coin</h4><p>Every finalized deposit is booked once. Network costs come off first, then all of the rest goes to holder growth. When that reaches 0.05 SOL, a round buys your coin on its bonding curve, or through Jupiter after graduation. Every buy is simulated first and capped for slippage.</p></div>
-      <div class="card"><span class="num">04</span><h4>It poops: drops to new wallets</h4><p>The bought tokens are split equally between active traders that don't hold your coin, about $0.001 each. A wallet can get a registered coin only once, and the database enforces it. Every batch is confirmed on-chain and checked recipient by recipient before it's recorded.</p></div>
-      <div class="card"><span class="num">05</span><h4>It rolls bigger: the loop repeats</h4><p>New holders are new eyes on the chart. Trading makes creator fees, fees fund the next round, and the next round reaches new wallets again. Amounts too small for a round wait in the stomach until there's enough.</p></div>
-      <div class="card"><span class="num">06</span><h4>Every fee goes into the ball</h4><p>100% of a registered coin's net fees buy that coin and drop it to traders. No skim, no buyback: every lamport works for your holders, and every buy and drop is on Solscan. Coins launched through poopball split 80% holder growth / 20% $POOPBALL buy &amp; burn.</p></div>
+      <div class="card"><span class="num">01</span><h4>The ball has its own wallet</h4><p>poopball's creator fees go to one public wallet, the ball. Anyone can watch it on Solscan.</p></div>
+      <div class="card"><span class="num">02</span><h4>Feed it: fees pile up</h4><p>The ball collects its pump.fun creator fees. A small reserve always stays in the wallet to pay network fees. Amounts too small for a round wait in the stomach until there's enough.</p></div>
+      <div class="card"><span class="num">03</span><h4>It eats: the ball buys poopball</h4><p>Once enough has piled up, a round starts with a small buy of poopball on pump.fun, slippage-capped.</p></div>
+      <div class="card"><span class="num">04</span><h4>It poops: drops to new wallets</h4><p>A tiny piece of poopball goes to each active trader that doesn't hold it yet. Almost all of the money pays for opening those new wallets' token accounts, so the fees reach as many people as possible. A wallet gets a drop only once.</p></div>
+      <div class="card"><span class="num">05</span><h4>It rolls bigger: the loop repeats</h4><p>New holders are new eyes on the chart. Trading makes creator fees, fees fund the next round, and the next round reaches new wallets again.</p></div>
+      <div class="card"><span class="num">06</span><h4>Every fee goes into the ball</h4><p>The fees are spent on buys, new wallets and network costs. Every buy and every drop is a transaction you can check on Solscan.</p></div>
     </div>
   </div>
 
   <div class="sec defs">
     <div class="card"><div class="eyebrow">Definitions</div><h3 style="margin-top:8px">Who counts as a wallet to poop on</h3>
-      <p class="sm">An active trader wallet in poopball's index. The indexer reads recent pump.fun and PumpSwap trades from chain and records who traded. A wallet is eligible when, in the last 90 days, it:</p>
-      <ul class="dl"><li>made at least 2 buys or sells</li><li>is a plain wallet, not a program, PDA or pool account</li><li>stayed under 3,000 trades, and under 25 in any single minute (bot filter)</li><li>isn't on the exclusion list: exchanges, LPs, known bots, opted-out wallets</li></ul>
+      <p class="sm">An active pump.fun trader. poopball watches the public pump.fun feed and records wallets that just traded. A wallet is skipped when it:</p>
+      <ul class="dl"><li>already holds poopball, or already got a drop</li><li>trades like a bot (25+ trades in a minute, or thousands in total)</li><li>is the ball's own wallet</li></ul>
       <p class="sm" style="margin:0">It's a guess from behaviour. Eligible means the wallet acts like an active trader, not that a human is behind it.</p></div>
     <div class="card"><div class="eyebrow">Honest poop</div><h3 style="margin-top:8px">What poopball doesn't promise</h3>
-      <ul class="dl"><li>No trading volume, price movement or permanent holders.</li><li>Wallets reached ≠ holders. "Retained" counts recipients that still hold today.</li><li>Coverage is measured against poopball's own index, never all of Solana.</li><li>A new token account costs ~0.002 SOL of rent, far more than a $0.001 drop. That cost is shown, never hidden.</li></ul>
-      <p class="sm" style="margin:0">Don't want drops? Opt out with one signature.</p></div>
+      <ul class="dl"><li>No trading volume, price movement or permanent holders.</li><li>Wallets reached ≠ holders: recipients can sell or close the account.</li><li>A drop is a tiny amount, not a gift of value.</li><li>Opening a new token account costs SOL rent, far more than the drop itself. That's where most of the fees go.</li></ul>
+      <p class="sm" style="margin:0">Not financial advice. Drops are not endorsements by the people who get them.</p></div>
   </div>
   <footer data-foot></footer>
 </section>
@@ -1061,17 +1065,19 @@ $('netSel').onchange = e => { NET.sel = e.target.value; buildNet(); };
 })();
 
 // ============ footer, top bar ============
+const CA = 'FdERYPzb4woQKie8SCfoXHtTHQzaERwmDcZffSrHpump';
 document.querySelectorAll('[data-foot]').forEach(f => f.innerHTML = `<a class="logo" href="#/"><span class="pb"></span>poopball</a>
-  <span>Demo build · simulated data · not financial advice. Nothing here promises volume, price or holders.</span>
-  <span><a href="#/how">How it works</a> · <a href="#/register">Register</a> · <a href="#/leaderboard">Leaderboard</a></span>`);
-$('caBtn').onclick = () => toast('$POOPBALL is not launched yet. The CA goes here on launch day.');
+  <span>Not financial advice. Nothing here promises volume, price or holders.</span>
+  <span><a href="#/how">How it works</a> · <a href="https://pump.fun/coin/${CA}" target="_blank" rel="noopener">pump.fun</a> · <a href="https://solscan.io/account/Bm33bmtfDYM9uWurynNSrv2zx2Jf8vmodYwRuVG2SYbP" target="_blank" rel="noopener">The ball's wallet</a></span>`);
+const copyCA = () => { navigator.clipboard?.writeText(CA); toast('CA copied'); };
+$('caBtn').onclick = copyCA; $('caFull').onclick = copyCA;
 $('xBtn').onclick = () => toast('X account coming with the launch.');
 $('burger').onclick = () => $('side').classList.toggle('open');
 
 // ============ router ============
 function route() {
   const r = location.hash.replace(/^#\/?/, '').split('/')[0];
-  const known = ['', 'launch', 'register', 'explore', 'network', 'leaderboard', 'how'];
+  const known = ['', 'how'];
   const page = known.includes(r) ? r : '';
   document.querySelectorAll('.page').forEach(p => p.classList.toggle('on', p.dataset.page === page));
   document.querySelectorAll('#nav a').forEach(a => a.classList.toggle('on', a.dataset.r === page));
@@ -1085,7 +1091,6 @@ function route() {
 addEventListener('hashchange', route);
 route(); paintG(); paintFeed();
 requestAnimationFrame(() => requestAnimationFrame(() => document.body.classList.add('ready')));
-setInterval(() => { if (Math.random() < .5) addHolders(1 + (Math.random() * 3 | 0)); }, 2500);
 </script>
 </body>
 </html>
