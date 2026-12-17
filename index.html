@@ -1,0 +1,1091 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>poopball · feed it fees, it poops holders</title>
+<meta name="description" content="Feed it fees. It poops holders. Creator fees buy the coin and drop it into wallets that don't hold it yet. The ball only gets bigger.">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/favicon.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://poopball.fun/">
+<meta property="og:title" content="poopball · feed it fees, it poops holders">
+<meta property="og:description" content="Creator fees buy the coin and drop it into wallets that don't hold it yet. The ball only gets bigger.">
+<meta property="og:image" content="https://poopball.fun/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://poopball.fun/og.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fredoka:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fbf6ee;--bg2:#f6eee2;--panel:#fff;--head:#5b3417;--ink:#3b2a1e;--mute:#8a735f;--dim:#b59f88;--line:#efe2d1;--c1:#c98545;--c2:#8c4f22;--c3:#6b3a17;
+  --ok:#2f7a4a;--okb:#e6f4ea;--warn:#a4651f;--warnb:#fff3e0;--bad:#a84a32;--badb:#fbe9e4;
+  --round:'Fredoka',sans-serif;--sans:'DM Sans',sans-serif;--mono:'JetBrains Mono',monospace;
+  --shadow:0 24px 50px -34px rgba(91,52,23,.45);--side:250px;--tick:34px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font:400 15px/1.55 var(--sans);color:var(--ink);background:var(--bg);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+
+/* poop-ball texture, used everywhere a ball shows up */
+.pb{position:relative;display:inline-block;border-radius:50%;background:#7f4a20 var(--tex) center/cover;flex-shrink:0;
+  box-shadow:inset -.16em -.22em .4em rgba(40,18,4,.5),inset .1em .1em .25em rgba(255,220,180,.3),0 .18em .3em -.1em rgba(91,52,23,.45);font-size:40px;width:1em;height:1em}
+.pb:after{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 33% 28%,rgba(255,222,180,.45),rgba(255,222,180,0) 45%)}
+
+/* ticker */
+.ticker{position:fixed;top:0;left:0;right:0;height:var(--tick);z-index:40;background:linear-gradient(90deg,#5b3417,#8c4f22 50%,#5b3417);color:#fbe7cf;overflow:hidden;display:flex;align-items:center;font:500 12.5px var(--round)}
+.ticker .tt{display:flex;gap:34px;white-space:nowrap;animation:tick 60s linear infinite;padding-left:20px}
+.ticker .tt span:before{content:"●";font-size:7px;margin-right:10px;vertical-align:2px;color:#f0c48a}
+@keyframes tick{to{transform:translateX(-50%)}}
+
+/* sidebar */
+aside{position:fixed;top:var(--tick);left:0;bottom:0;width:var(--side);z-index:30;background:#fffdf9;border-right:1px solid var(--line);display:flex;flex-direction:column;padding:20px 16px}
+.logo{display:flex;align-items:center;gap:10px;font:700 25px var(--round);color:var(--head);letter-spacing:-.01em}
+.logo .pb{font-size:34px}
+.logo-sub{font:500 12px var(--round);color:var(--mute);margin:4px 0 22px 2px}
+nav{display:flex;flex-direction:column;gap:4px}
+nav a{display:flex;align-items:center;gap:12px;height:44px;padding:0 14px;border-radius:14px;font:600 15px var(--round);color:#6f5845;transition:background .2s,color .2s}
+nav a svg{width:20px;height:20px;flex-shrink:0;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+nav a:hover{background:#fbf1e4;color:var(--head)}
+nav a.on{background:linear-gradient(#fdf0df,#fae6cf);color:var(--head);box-shadow:inset 0 0 0 1px #f1d9bb,0 6px 14px -10px rgba(140,79,34,.6)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:46px;padding:0 22px;border-radius:999px;border:0;cursor:pointer;font:600 15px var(--round);white-space:nowrap;transition:transform .15s,box-shadow .2s,opacity .2s}
+.btn:active{transform:translateY(1px)}
+.btn.pri{background:linear-gradient(#c98545,#8c4f22);color:#fff;box-shadow:0 10px 22px -12px rgba(140,79,34,.9),inset 0 1px 0 rgba(255,255,255,.25)}
+.btn.pri:hover{box-shadow:0 14px 26px -12px rgba(140,79,34,1),inset 0 1px 0 rgba(255,255,255,.25)}
+.btn.alt{background:#fff;color:var(--head);box-shadow:inset 0 0 0 1px #ecd8bf}
+.btn.alt:hover{background:#fffaf3}
+.btn.ghost{background:none;color:var(--c2);padding:0 8px}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+aside .btn{width:100%;margin-top:18px}
+.side-foot{margin-top:auto;border-top:1px solid var(--line);padding-top:18px;display:flex;justify-content:center;align-items:flex-end;gap:4px}
+.side-foot .pb:nth-child(1){font-size:16px}.side-foot .pb:nth-child(2){font-size:22px}.side-foot .pb:nth-child(3){font-size:32px}
+
+/* top right */
+.topr{position:fixed;top:calc(var(--tick) + 14px);right:22px;z-index:35;display:flex;gap:8px;align-items:center}
+.pill{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 14px;border-radius:999px;font:600 13px var(--round);background:#3b2a1e;color:#fbe7cf;box-shadow:0 8px 20px -12px rgba(59,42,30,.8);cursor:pointer;border:0}
+.pill.demo{background:#fff4e2;color:var(--warn);box-shadow:inset 0 0 0 1px #f3dcbc;cursor:default}
+.pill.x{width:36px;padding:0;justify-content:center}
+.burger{display:none}
+
+main{margin-left:var(--side);padding-top:var(--tick);min-height:100vh;position:relative}
+.page{display:none;max-width:1180px;margin:0 auto;padding:30px 34px 80px;position:relative;z-index:1}
+.page.on{display:block;animation:pagein .4s ease}
+@keyframes pagein{from{opacity:0;transform:translateY(8px)}}
+.specks{position:fixed;inset:0;pointer-events:none;z-index:0}
+.specks i{position:absolute;top:-10px;width:5px;height:5px;border-radius:50%;background:#e8cfae;opacity:.6;animation:fall linear infinite}
+@keyframes fall{to{transform:translate(30px,110vh)}}
+
+/* type */
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font:600 13px var(--round);color:var(--c1)}
+.eyebrow:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--c1)}
+h1{font:700 clamp(38px,5vw,64px)/1.02 var(--round);color:var(--head);letter-spacing:-.025em;margin:12px 0 16px}
+h2{font:700 clamp(28px,3.2vw,40px)/1.08 var(--round);color:var(--head);letter-spacing:-.02em;margin:6px 0 12px}
+h3{font:600 20px var(--round);color:var(--head);margin:0 0 6px}
+p{margin:0 0 12px}
+.lead{font-size:17px;color:#6f5845;max-width:640px}
+.sm{font-size:13px;color:var(--mute)}
+.sec{margin-top:70px}
+.sechead{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin-bottom:18px}
+.num{display:inline-flex;align-items:center;height:24px;padding:0 10px;border-radius:99px;background:#fbefe1;font:600 12px var(--mono);color:var(--c2)}
+.card{background:var(--panel);border-radius:24px;box-shadow:inset 0 0 0 1px var(--line),var(--shadow)}
+.link{font:600 14px var(--round);color:var(--c2)}
+.link:hover{text-decoration:underline}
+
+/* hero */
+.hero{display:grid;grid-template-columns:1.25fr 1fr;gap:40px;align-items:center;padding-top:20px}
+.hero .tagline{font:600 14px var(--round);color:var(--c2);margin:6px 0 22px}
+.ctas{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.checks{display:flex;gap:18px;margin-top:20px;font:500 13px var(--round);color:var(--mute);flex-wrap:wrap}
+.checks span:before{content:"✓ ";color:var(--ok)}
+.counter{padding:26px;display:flex;gap:20px;align-items:center}
+.counter .pb{font-size:92px}
+.counter .k{font:600 13px var(--round);color:var(--c1);display:flex;align-items:center;gap:6px}
+.counter .k:before{content:"";width:7px;height:7px;border-radius:50%;background:#3fae6a;box-shadow:0 0 0 4px #3fae6a22;animation:pulse 1.6s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 7px #3fae6a00}}
+.counter b{display:block;font:600 clamp(40px,4.4vw,58px)/1.05 var(--mono);color:var(--head);letter-spacing:-.03em}
+
+/* the scene */
+.scene{margin-top:28px;overflow:hidden}
+.stage{position:relative;height:420px;overflow:hidden;background:linear-gradient(#fdf3e6,#f7ecde);border-radius:24px 24px 0 0}
+.stage .hill{position:absolute;inset:0;width:100%;height:100%}
+.stage .pet{position:absolute;width:120px;transform-origin:50% 100%;z-index:3}
+.pet.chomp{animation:chomp .35s}.pet.poop{animation:push .5s}
+@keyframes chomp{40%{transform:scale(1.06,.94)}}
+@keyframes push{30%{transform:scale(.94,1.08)}60%{transform:scale(1.05,.95)}}
+.ball{position:absolute;left:0;top:0;width:200px;height:200px;z-index:4;transform-origin:0 0;will-change:transform}
+.ball .bd{position:absolute;inset:0;border-radius:50%;overflow:hidden;filter:drop-shadow(0 14px 12px rgba(91,52,23,.35))}
+.ball .tx{position:absolute;inset:0;border-radius:50%;background:#7f4a20 var(--tex) center/100% 100% no-repeat;will-change:transform}
+.ball .bd:after{content:"";position:absolute;inset:0;border-radius:50%;
+  background:radial-gradient(circle at 33% 28%,rgba(255,222,180,.42),rgba(255,222,180,0) 42%),radial-gradient(circle at 50% 50%,rgba(0,0,0,0) 58%,rgba(40,18,4,.5) 100%);
+  box-shadow:inset -24px -32px 56px rgba(40,18,4,.45),inset 14px 14px 30px rgba(255,220,180,.25)}
+.ball.hit .bd{animation:squish .3s}
+@keyframes squish{40%{transform:scale(1.07,.93)}}
+.stage .state{position:absolute;top:14px;left:50%;transform:translateX(-50%);z-index:6;height:30px;display:inline-flex;align-items:center;padding:0 14px;border-radius:999px;background:#fffaf3;box-shadow:inset 0 0 0 1px #f1dcc0;font:600 13px var(--round);color:var(--c2);white-space:nowrap}
+.stage .state.go{background:linear-gradient(#c98545,#8c4f22);color:#fff;box-shadow:none}
+.sto{position:absolute;left:16px;top:16px;z-index:6;width:170px;font:600 11px var(--round);color:var(--c2)}
+.sto .k{display:flex;justify-content:space-between}.sto .k span:last-child{font-family:var(--mono);font-weight:500;color:var(--mute)}
+.bar{height:8px;border-radius:99px;background:#f1e3d0;overflow:hidden;margin-top:4px}.bar b{display:block;height:100%;width:0;background:linear-gradient(90deg,#f0c48a,#c98545);transition:width .3s}
+.wal{position:absolute;z-index:3;width:40px;transform:translate(-50%,-100%);pointer-events:none}
+.wal svg{width:100%;display:block}
+.wal.in{animation:appear .5s cubic-bezier(.3,1.6,.5,1) backwards}
+@keyframes appear{from{transform:translate(-50%,-100%) scale(0)}}
+.fin{position:absolute;z-index:5;display:flex;flex-direction:column;align-items:flex-start;gap:2px;transform:translate(0,-50%);pointer-events:none;transition:opacity .4s}
+.fin b{font:600 12px var(--round);color:#fff;background:linear-gradient(#c98545,#8c4f22);padding:2px 10px;border-radius:99px}
+.fin b:before{content:"← "}
+.fin span{font:500 11px var(--sans);color:var(--mute);white-space:nowrap}
+.legend{position:absolute;left:14px;bottom:12px;z-index:5;display:flex;align-items:center;gap:6px;font:500 12px var(--sans);color:var(--mute);background:#fffc;padding:4px 10px 4px 6px;border-radius:99px}
+.legend .lw{width:18px;display:block}.legend svg{width:100%;display:block}
+.illo{position:absolute;right:16px;bottom:14px;z-index:5;font:500 10px var(--mono);letter-spacing:.12em;color:#c4ad93}
+.mini{position:fixed;z-index:50;pointer-events:none;left:0;top:0;width:12px;height:12px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#c98a55,#7a4419 70%)}
+.coin{position:fixed;z-index:50;pointer-events:none;width:13px;height:13px;border-radius:50%;left:0;top:0;background:radial-gradient(circle at 35% 30%,#fff3c4,#e2a55c 55%,#b8742f);box-shadow:0 4px 8px -3px rgba(140,79,34,.7)}
+.plus{position:fixed;z-index:60;pointer-events:none;white-space:nowrap;padding:3px 10px;border-radius:999px;background:linear-gradient(#c98545,#8c4f22);color:#fff;font:600 12px var(--round);left:0;top:0}
+.steps4{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line)}
+.steps4>div{padding:16px 18px;border-left:1px solid var(--line)}
+.steps4>div:first-child{border-left:0}
+.steps4 .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.steps4 .ic{font-size:18px}
+.steps4 h4{margin:0;font:600 16px var(--round);color:var(--head)}
+.steps4 p{margin:2px 0 0;font-size:13px;color:var(--mute)}
+
+/* stat tiles */
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:16px}
+.tile{padding:18px 20px}
+.tile span{display:block;font:600 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.tile b{display:block;font:600 28px var(--mono);color:var(--head);letter-spacing:-.02em;margin-top:4px}
+.tile.hot b{color:var(--c2)}
+
+/* why it compounds */
+.why{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:20px}
+.three>div{padding:18px;text-align:center}
+.three .vis{height:84px;display:flex;align-items:flex-end;justify-content:center;gap:3px;margin-bottom:10px}
+.three .vis .wb{width:20px;opacity:.9}
+.three h4{margin:0;font:600 15px var(--round);color:var(--head)}
+.three p{margin:2px 0 0;font-size:12.5px;color:var(--mute)}
+.honest{font-size:13px;color:var(--mute);border-left:3px solid #ecd2b0;padding:2px 0 2px 12px;margin-top:16px}
+.loopbox{padding:24px;display:flex;justify-content:center}
+.loop{position:relative;width:min(440px,100%);aspect-ratio:1}
+.loop svg.ring{position:absolute;inset:0;width:100%;height:100%;animation:spin 30s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.loop .mid{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;font:600 13px var(--round);color:var(--c1)}
+.loop .mid .pb{font-size:84px;animation:roll 6s linear infinite}
+@keyframes roll{to{transform:rotate(360deg)}}
+.node{position:absolute;width:132px;transform:translate(-50%,-50%);text-align:center;background:#fff;border-radius:16px;padding:9px 10px;box-shadow:inset 0 0 0 1px var(--line),0 10px 24px -16px rgba(91,52,23,.5);animation:lit 7.5s infinite}
+.node b{display:block;font:600 14px var(--round);color:var(--head)}
+.node span{font-size:11.5px;color:var(--mute);line-height:1.3;display:block}
+@keyframes lit{0%,18%{box-shadow:inset 0 0 0 2px var(--c1),0 12px 26px -12px rgba(201,133,69,.8);transform:translate(-50%,-50%) scale(1.05)}24%,100%{}}
+
+/* every holder sticks */
+.stick{position:relative;height:340px;overflow:hidden;background:radial-gradient(circle at 50% 55%,#fff8ee,#f7ecde 70%)}
+.stick .core{position:absolute;left:50%;top:52%;transform:translate(-50%,-50%);transition:font-size .35s cubic-bezier(.3,1.6,.5,1)}
+.stick .wal{z-index:2}
+.stick .cnt{position:absolute;left:20px;top:18px;font:600 13px var(--round);color:var(--c2)}
+.stick .cnt b{font:600 26px var(--mono);color:var(--head);display:block}
+
+/* feed */
+.feed{padding:8px}
+.ev{display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:14px;font-size:14px;animation:evin .5s}
+.ev+.ev{border-top:1px solid #f6ecdf}
+@keyframes evin{from{opacity:0;transform:translateY(-6px);background:#fdf1e2}}
+.ev .t{font:600 10.5px var(--mono);letter-spacing:.06em;padding:3px 8px;border-radius:99px;min-width:58px;text-align:center}
+.t.NEW{background:#eef3ff;color:#3d5a9e}.t.FEES{background:var(--warnb);color:var(--warn)}.t.ROUND{background:var(--okb);color:var(--ok)}.t.DROP{background:#f6ecff;color:#7a4aa8}
+.ev .msg{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ev .msg b{font-weight:700;color:var(--head)}
+.ev .ago{font:500 12px var(--mono);color:var(--dim);white-space:nowrap}
+
+/* steps */
+.stepgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.stepgrid>div{padding:20px}
+.stepgrid h4{margin:12px 0 6px;font:600 17px var(--round);color:var(--head)}
+.stepgrid p{margin:0;font-size:13.5px;color:var(--mute)}
+
+/* coin cards */
+.coins{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.cc{padding:18px;transition:transform .2s,box-shadow .2s;cursor:pointer}
+.cc:hover{transform:translateY(-3px);box-shadow:inset 0 0 0 1px #ecd5b8,0 28px 50px -30px rgba(91,52,23,.6)}
+.cc .hd{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.av{width:42px;height:42px;border-radius:12px;display:flex;align-items:center;justify-content:center;font:700 18px var(--round);color:#fff;flex-shrink:0;box-shadow:inset 0 -3px 0 rgba(0,0,0,.12)}
+.av.s{width:28px;height:28px;border-radius:8px;font-size:13px}
+.cc .nm{font:600 16px var(--round);color:var(--head);line-height:1.15}
+.cc .tk{font:500 12.5px var(--mono);color:var(--mute)}
+.badge{margin-left:auto;display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:99px;font:600 11.5px var(--round);white-space:nowrap}
+.badge:before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.badge.dist{background:var(--okb);color:var(--ok)}.badge.dist:before{animation:pulse2 1.4s infinite}
+@keyframes pulse2{50%{opacity:.3}}
+.badge.wait{background:var(--warnb);color:var(--warn)}.badge.pause{background:#f1ede8;color:#8a7d70}
+.kv{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px}
+.kv span{display:block;font:600 10px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
+.kv b{font:600 15px var(--mono);color:var(--head)}
+.ret{margin-top:14px}
+.ret .k{display:flex;justify-content:space-between;font:600 10px var(--mono);letter-spacing:.08em;color:var(--dim)}
+.ret .k b{color:var(--c2);font-size:12px}
+
+/* lookup */
+.look{padding:30px;display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center}
+.inrow{display:flex;gap:10px;margin-top:16px}
+.inp{flex:1;min-width:0;height:48px;border-radius:14px;border:0;background:#fbf6ee;box-shadow:inset 0 0 0 1px #ecdcc6;padding:0 16px;outline:0;font:500 14px var(--mono)}
+.inp:focus{box-shadow:inset 0 0 0 2px var(--c1)}
+.res{min-height:190px;border-radius:20px;background:#fbf6ee;box-shadow:inset 0 0 0 1px var(--line);padding:22px;display:flex;flex-direction:column;justify-content:center}
+.res .idle{text-align:center;font:600 12px var(--mono);letter-spacing:.14em;color:var(--dim)}
+.res .idle .pb{font-size:46px;display:block;margin:0 auto 12px;opacity:.5}
+.row2{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px dashed #ead9c3;font-size:14px}
+.row2:last-child{border:0}
+.row2 b{font-family:var(--mono);font-weight:600}
+.yes{color:var(--ok)}.no{color:var(--bad)}
+
+/* page heads */
+.phead{display:flex;align-items:center;gap:18px;margin:10px 0 24px}
+.phead .ico{width:64px;height:64px;border-radius:20px;background:#fff;box-shadow:inset 0 0 0 1px var(--line),var(--shadow);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.phead .ico svg{width:30px;height:30px;stroke:var(--c2);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.phead h1{margin:2px 0 0;font-size:clamp(32px,4vw,50px)}
+.toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:18px}
+.chip{height:36px;padding:0 16px;border-radius:99px;border:0;background:#fff;box-shadow:inset 0 0 0 1px var(--line);font:600 13.5px var(--round);color:#6f5845;cursor:pointer}
+.chip.on{background:linear-gradient(#c98545,#8c4f22);color:#fff;box-shadow:none}
+.sel{height:36px;border-radius:99px;border:0;background:#fff;box-shadow:inset 0 0 0 1px var(--line);padding:0 14px;font:600 13.5px var(--round);color:var(--head);outline:0;cursor:pointer}
+.toolbar .sel{margin-left:auto}
+
+/* launch / register */
+.two{display:grid;grid-template-columns:1.1fr 1fr;gap:20px;align-items:start}
+.form{padding:26px}
+.lbl{display:block;font:600 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin:16px 0 6px}
+.fi{width:100%;height:46px;border-radius:14px;border:0;background:#fbf6ee;box-shadow:inset 0 0 0 1px #ecdcc6;padding:0 14px;outline:0}
+textarea.fi{height:90px;padding:12px 14px;resize:vertical}
+.fi:focus{box-shadow:inset 0 0 0 2px var(--c1)}
+.up{display:flex;align-items:center;justify-content:center;width:120px;height:120px;border-radius:22px;border:2px dashed #e4cfb3;background:#fdf8f1 center/cover;cursor:pointer;font:600 12px var(--round);color:var(--c1);text-align:center}
+.up.has{border-style:solid;color:transparent}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.buys{display:flex;gap:8px;flex-wrap:wrap}
+.sum{margin-top:18px;border-radius:16px;background:#fbf6ee;padding:6px 16px}
+.sum .row2:last-child b{color:var(--c2);font-size:16px}
+.agree{display:flex;gap:10px;align-items:flex-start;margin:18px 0;font-size:13px;color:#6f5845;cursor:pointer}
+.agree input{margin-top:3px;accent-color:var(--c2);width:16px;height:16px;flex-shrink:0}
+.get{padding:26px}
+.get p{font-size:14px;color:#6f5845}
+.get p b{color:var(--head)}
+.warnbox{margin-top:16px;border-radius:18px;background:var(--warnb);box-shadow:inset 0 0 0 1px #f3dcbc;padding:16px 18px;font-size:13.5px;color:#7a5428}
+.warnbox b{display:block;font:600 14px var(--round);color:var(--warn);margin-bottom:4px}
+.checklist{margin:14px 0 0;padding:0;list-style:none}
+.checklist li{display:flex;gap:10px;align-items:center;padding:8px 0;font-size:14px;opacity:0;transform:translateY(4px);transition:all .35s}
+.checklist li.on{opacity:1;transform:none}
+.checklist li:before{content:"✓";width:22px;height:22px;border-radius:50%;background:var(--okb);color:var(--ok);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700}
+.checklist li.bad:before{content:"!";background:var(--badb);color:var(--bad)}
+.fw{display:flex;align-items:center;gap:10px;background:#fbf6ee;border-radius:14px;padding:12px 14px;margin-top:12px;font:500 13px var(--mono);word-break:break-all}
+.fw button{margin-left:auto;flex-shrink:0;height:32px;padding:0 12px;border-radius:99px;border:0;background:#fff;box-shadow:inset 0 0 0 1px #ecdcc6;font:600 12px var(--round);color:var(--c2);cursor:pointer}
+.ol{counter-reset:s;margin:14px 0 0;padding:0;list-style:none}
+.ol li{counter-increment:s;display:flex;gap:12px;padding:10px 0;font-size:14px;color:#6f5845}
+.ol li:before{content:counter(s);width:24px;height:24px;border-radius:50%;background:#fbefe1;color:var(--c2);font:600 12px var(--mono);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+
+/* network */
+.net{display:grid;grid-template-columns:1.6fr 1fr;gap:16px;margin-top:16px}
+.netball{padding:18px;position:relative}
+.netball .hd{display:flex;justify-content:space-between;align-items:center;font:600 14px var(--round);color:var(--head)}
+.live{display:inline-flex;align-items:center;gap:6px;font:600 12px var(--round);color:var(--ok)}
+.live:before{content:"";width:7px;height:7px;border-radius:50%;background:#3fae6a;animation:pulse2 1.4s infinite}
+#netCv{width:100%;aspect-ratio:1.25;display:block;cursor:crosshair}
+.netleg{display:flex;gap:18px;justify-content:center;font-size:12.5px;color:var(--mute);flex-wrap:wrap}
+.netleg i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.tip{position:fixed;z-index:70;pointer-events:none;background:#3b2a1e;color:#fbe7cf;font:500 12px var(--mono);padding:6px 10px;border-radius:10px;transform:translate(-50%,-130%);white-space:nowrap;display:none}
+.recip{padding:8px 8px 8px}
+.recip .hd{font:600 11px var(--mono);letter-spacing:.08em;color:var(--mute);padding:10px 12px}
+.rr{display:flex;align-items:center;gap:10px;padding:9px 12px;font-size:13.5px;border-top:1px solid #f6ecdf}
+.rr .w{font-family:var(--mono);font-weight:600}
+.rr .c{color:var(--c2);font:600 12.5px var(--round)}
+.rr .ago{margin-left:auto;font:500 12px var(--mono);color:var(--dim)}
+
+/* leaderboard */
+.tbl{width:100%;border-collapse:collapse;font-size:14px}
+.tbl th{text-align:left;font:600 10.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mute);padding:14px 14px;border-bottom:1px solid var(--line);white-space:nowrap}
+.tbl td{padding:12px 14px;border-bottom:1px solid #f6ecdf;white-space:nowrap}
+.tbl tr:last-child td{border:0}
+.tbl tbody tr{transition:background .15s}
+.tbl tbody tr:hover{background:#fdf8f1}
+.tbl .r{text-align:right;font-family:var(--mono);font-weight:500}
+.rank{font:700 12px var(--mono);color:var(--dim)}
+.medal{display:inline-flex;align-items:center;justify-content:center;min-width:40px;height:26px;border-radius:99px;font:700 11px var(--mono);color:#fff}
+.m1{background:linear-gradient(#e9b949,#b8862a)}.m2{background:linear-gradient(#c9c2b9,#9a9289)}.m3{background:linear-gradient(#d39064,#9d5c34)}
+.cn{display:flex;align-items:center;gap:10px}
+.cn b{font:600 14px var(--round);color:var(--head);display:block;line-height:1.1}
+.cn small{font:500 12px var(--mono);color:var(--mute)}
+.up1{color:var(--ok)}
+.tblwrap{overflow-x:auto}
+
+/* how */
+.loopcards{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.loopcards>div{padding:18px}
+.loopcards h4{margin:8px 0 4px;font:600 16px var(--round);color:var(--head)}
+.loopcards p{margin:0;font-size:13.5px;color:var(--mute)}
+.honestbox{margin-top:16px;padding:20px 22px;border-radius:20px;background:#fff8ee;box-shadow:inset 0 0 0 1px #f3dcbc}
+.honestbox b{font:600 16px var(--round);color:var(--head);display:block;margin-bottom:4px}
+.honestbox p{margin:0;font-size:14px;color:#7a5428}
+.mech{display:flex;flex-direction:column;gap:12px}
+.mech>div{padding:22px 24px;display:grid;grid-template-columns:56px 1fr;gap:6px 16px}
+.mech .num{grid-row:span 2;height:32px;justify-content:center}
+.mech h4{margin:4px 0 0;font:600 18px var(--round);color:var(--head)}
+.mech p{margin:0;font-size:14.5px;color:#6f5845}
+.defs{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.defs>div{padding:24px}
+.dl{list-style:none;padding:0;margin:12px 0}
+.dl li{display:flex;gap:10px;padding:6px 0;font-size:14px;color:#6f5845}
+.dl li:before{content:"";width:10px;height:10px;border-radius:50%;margin-top:6px;flex-shrink:0;background:radial-gradient(circle at 35% 30%,#c98a55,#7a4419 70%)}
+
+footer{margin-top:80px;padding-top:24px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:13px;color:var(--mute)}
+footer .logo{font-size:18px}footer .logo .pb{font-size:22px}
+.toast{position:fixed;left:50%;bottom:26px;z-index:90;transform:translate(-50%,30px);opacity:0;background:#3b2a1e;color:#fbe7cf;padding:12px 20px;border-radius:16px;font:500 14px var(--sans);box-shadow:0 20px 40px -20px rgba(0,0,0,.6);transition:all .3s;pointer-events:none;max-width:90vw;text-align:center}
+.toast.on{transform:translate(-50%,0);opacity:1}
+
+@media (max-width:1100px){
+  .coins{grid-template-columns:repeat(2,1fr)}
+  .stepgrid,.tiles{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:900px){
+  :root{--side:0px}
+  aside{transform:translateX(-100%);width:270px;transition:transform .3s,box-shadow .3s}
+  aside.open{transform:none;box-shadow:20px 0 40px -20px rgba(0,0,0,.3)}
+  .burger{display:inline-flex}
+  .topr{right:12px}
+  .topr .demo{display:none}
+  .page{padding:76px 16px 60px}
+  .hero,.why,.look,.two,.net,.defs{grid-template-columns:1fr}
+  .steps4{grid-template-columns:1fr 1fr}
+  .steps4>div:nth-child(3){border-left:0}
+  .steps4>div:nth-child(n+3){border-top:1px solid var(--line)}
+  .stage{height:330px}
+  .three{grid-template-columns:1fr}
+  .coins,.loopcards{grid-template-columns:1fr}
+  .counter .pb{font-size:64px}
+  .node{width:108px;padding:7px}.node span{display:none}
+  .mobile-logo{display:flex!important}
+}
+@media (max-width:600px){.stage .fin span,.stage .illo{display:none}}
+body:not(.ready) aside{transition:none!important}
+@media (max-width:520px){.stepgrid,.tiles{grid-template-columns:1fr 1fr}.tile b{font-size:21px}.sto{display:none}}
+.mobile-logo{display:none;position:fixed;top:calc(var(--tick) + 14px);left:14px;z-index:35;align-items:center;gap:8px;font:700 21px var(--round);color:var(--head)}
+.mobile-logo .pb{font-size:28px}
+</style>
+</head>
+<body>
+
+<div class="ticker"><div class="tt" id="ticker"></div></div>
+<div class="specks" id="specks"></div>
+
+<aside id="side">
+  <a class="logo" href="#/"><span class="pb"></span>poopball</a>
+  <div class="logo-sub">Holder growth engine · Solana</div>
+  <nav id="nav">
+    <a href="#/" data-r=""><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M8.5 9.5a4 4 0 0 1 3-2"/></svg>Home</a>
+    <a href="#/launch" data-r="launch"><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.5 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg>Launch</a>
+    <a href="#/explore" data-r="explore"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg>Explore</a>
+    <a href="#/network" data-r="network"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="2.5"/><circle cx="5" cy="6" r="2"/><circle cx="19" cy="6" r="2"/><circle cx="5" cy="18" r="2"/><circle cx="19" cy="18" r="2"/><path d="M6.6 7.3l3.6 3M17.4 7.3l-3.6 3M6.6 16.7l3.6-3M17.4 16.7l-3.6-3"/></svg>Holder Network</a>
+    <a href="#/leaderboard" data-r="leaderboard"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 10h18M9 4v16"/></svg>Leaderboard</a>
+    <a href="#/how" data-r="how"><svg viewBox="0 0 24 24"><path d="M3 19c3-1 5-5 9-7s7-1 9-4"/><circle cx="15" cy="7" r="3"/></svg>How it works</a>
+  </nav>
+  <a class="btn pri" href="#/register">Register coin</a>
+  <div class="side-foot"><span class="pb"></span><span class="pb"></span><span class="pb"></span></div>
+</aside>
+
+<a class="mobile-logo" href="#/"><span class="pb"></span>poopball</a>
+<div class="topr">
+  <span class="pill demo">demo · simulated data</span>
+  <button class="pill" id="caBtn" title="Copy contract address">CA: soon <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M5 16H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h11a1 1 0 0 1 1 1v1"/></svg></button>
+  <button class="pill x" id="xBtn" aria-label="X"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M18.2 2H21.5l-7.2 8.2L22.8 22h-6.6l-5.2-6.8L5 22H1.7l7.7-8.8L1.3 2h6.8l4.7 6.2zm-1.2 18h1.8L7.1 3.9H5.1z"/></svg></button>
+  <button class="pill x burger" id="burger" aria-label="Menu"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+</div>
+
+<main>
+<!-- ================= HOME ================= -->
+<section class="page" data-page="">
+  <div class="hero">
+    <div>
+      <span class="eyebrow">Holder growth engine · Solana</span>
+      <h1>Feed it fees. It poops holders.</h1>
+      <p class="lead">Your creator fees feed the pet. It buys your coin and poops it into active Solana traders who don't hold it yet. New holders trade, trades make fees, fees make a fatter ball. That's the poopball effect.</p>
+      <div class="tagline">More volume · more wallets · more holders</div>
+      <div class="ctas">
+        <a class="btn pri" href="#/register">Start your poopball</a>
+        <a class="btn alt" href="#/launch">Launch a coin</a>
+        <a class="btn ghost" href="#/how">How it rolls →</a>
+      </div>
+      <div class="checks"><span>Verified on-chain</span><span>No sign-ups, no claims</span><span>One drop per wallet</span></div>
+    </div>
+    <div class="card counter">
+      <span class="pb" id="heroBall"></span>
+      <div>
+        <div class="k">Holders pooped out so far</div>
+        <b id="cTotal">0</b>
+        <div class="sm">live · wallets that got a drop, all coins</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card scene">
+    <div class="stage" data-scene></div>
+    <div class="steps4">
+      <div><div class="top"><span class="num">01</span><span class="ic">📋</span></div><h4>Register</h4><p>Paste your pump.fun CA. Get a fee wallet.</p></div>
+      <div><div class="top"><span class="num">02</span><span class="ic">🍽️</span></div><h4>Feed</h4><p>Creator fees flow into that wallet.</p></div>
+      <div><div class="top"><span class="num">03</span><span class="ic">💩</span></div><h4>Poop</h4><p>100% of the fees buy your coin.</p></div>
+      <div><div class="top"><span class="num">04</span><span class="ic">🎯</span></div><h4>Pick up</h4><p>One drop per new wallet. No claims.</p></div>
+    </div>
+  </div>
+
+  <div class="tiles">
+    <div class="card tile hot"><span>Wallets picked up</span><b id="tWallets">0</b></div>
+    <div class="card tile"><span>Coins registered</span><b id="tCoins">0</b></div>
+    <div class="card tile"><span>Tokens dropped</span><b id="tTokens">0</b></div>
+    <div class="card tile"><span>Drop value</span><b id="tValue">$0</b></div>
+  </div>
+
+  <div class="sec why">
+    <div>
+      <span class="num">01</span>
+      <div class="eyebrow" style="margin-top:12px">Why it compounds</div>
+      <h2>The poopball effect</h2>
+      <p class="lead">A poopball starts tiny. Roll it downhill and every turn picks up more, so the next turn picks up even more. poopball does that with holders.</p>
+      <p>Every trade on your coin pays a creator fee. The pet eats those fees, buys your coin and drops it into active wallets that have never held it. Each new holder is one more wallet with your coin in its portfolio, and people who see a coin in their wallet look at the chart. More trades, more fees, a bigger round next time.</p>
+      <div class="three">
+        <div class="card"><div class="vis"><span class="pb" style="font-size:26px"></span></div><h4>Small poop</h4><p>the first fees roll a small ball</p></div>
+        <div class="card"><div class="vis"><span class="pb" style="font-size:44px"></span><span class="wb" data-buddy></span><span class="wb" data-buddy></span></div><h4>Picks up wallets</h4><p>each round only reaches new ones</p></div>
+        <div class="card"><div class="vis"><span class="pb" style="font-size:76px"></span></div><h4>Rolls bigger</h4><p>more volume, bigger rounds</p></div>
+      </div>
+      <p class="honest">The loop is a mechanism, not a promise: wallets can sell, and fees only exist while people trade.</p>
+    </div>
+    <div class="card loopbox"><div class="loop" data-loop></div></div>
+  </div>
+
+  <div class="sec">
+    <div class="sechead"><div><span class="num">02</span><h2 style="margin-top:12px">Every holder sticks</h2><div class="sm">Each new wallet makes it bigger · illustration</div></div></div>
+    <div class="card stick" id="stick">
+      <div class="cnt">stuck so far<b id="stickN">0</b></div>
+      <span class="pb core" id="stickBall" style="font-size:90px"></span>
+      <div class="legend"><span class="lw" data-buddy></span>= a wallet not holding yet</div>
+      <div class="illo">ILLUSTRATION · NOT LIVE DATA</div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sechead"><div><span class="num">03</span><h2 style="margin-top:12px">Live from the slope</h2></div><a class="link" href="#/network">Holder network →</a></div>
+    <div class="card feed" id="feed"></div>
+  </div>
+
+  <div class="sec">
+    <div class="sechead"><div><h2>Four steps, then it rolls itself</h2></div><a class="link" href="#/how">Full mechanics →</a></div>
+    <div class="stepgrid">
+      <div class="card"><span class="num">01</span><h4>Register</h4><p>Paste your pump.fun contract address. poopball makes a dedicated fee wallet just for your coin.</p></div>
+      <div class="card"><span class="num">02</span><h4>Feed it</h4><p>Add that wallet to pump.fun creator-fee sharing, or send SOL to it. Fees are the food.</p></div>
+      <div class="card"><span class="num">03</span><h4>It poops</h4><p>Deposits buy your coin on its bonding curve, or through Jupiter after it graduates. That's the ball.</p></div>
+      <div class="card"><span class="num">04</span><h4>Picks up wallets</h4><p>Tokens go to active traders who don't hold your coin yet. One drop per wallet, ever.</p></div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sechead"><div><span class="num">04</span><h2 style="margin-top:12px">Poopballs rolling</h2></div><a class="link" href="#/explore">All coins →</a></div>
+    <div class="coins" id="homeCoins"></div>
+  </div>
+
+  <div class="sec">
+    <span class="num">05</span>
+    <div class="sm" style="margin:10px 0 0">Lookup · is your wallet in the index</div>
+    <div class="card look" style="margin-top:14px">
+      <div>
+        <h2>Did it poop on me?</h2>
+        <p class="lead">Paste any Solana wallet and see what poopball knows about it: is it in the trader index, is it eligible, which coins it got.</p>
+        <div class="inrow"><input class="inp" id="lkIn" placeholder="Solana wallet address" spellcheck="false"><button class="btn pri" id="lkBtn">Check</button></div>
+        <div class="sm" style="margin-top:10px">Demo index: answers are simulated.</div>
+      </div>
+      <div class="res" id="lkRes"><div class="idle"><span class="pb"></span>AWAITING A WALLET</div></div>
+    </div>
+  </div>
+  <footer data-foot></footer>
+</section>
+
+<!-- ================= LAUNCH ================= -->
+<section class="page" data-page="launch">
+  <div class="phead"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.5 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg></div>
+    <div><span class="eyebrow">Holder growth built in</span><h1>Launch a coin on pump.fun</h1></div></div>
+  <div class="two">
+    <div class="card form">
+      <div style="display:flex;gap:18px;align-items:flex-start">
+        <label class="up" id="upBox">+ UPLOAD<br>IMAGE<input type="file" accept="image/*" id="upIn" hidden></label>
+        <div style="flex:1">
+          <label class="lbl" style="margin-top:0">Coin name</label><input class="fi" id="lName" placeholder="e.g. Plop" maxlength="32">
+          <label class="lbl">Ticker</label><input class="fi mono" id="lTick" placeholder="PLOP" maxlength="10">
+        </div>
+      </div>
+      <label class="lbl">Description</label><textarea class="fi" placeholder="What's the coin about?"></textarea>
+      <button class="btn ghost" id="socBtn" style="margin-top:8px;padding:0">+ Add social links (optional)</button>
+      <div id="socs" hidden><div class="grid2"><div><label class="lbl">X / Twitter</label><input class="fi" placeholder="https://x.com/…"></div><div><label class="lbl">Telegram</label><input class="fi" placeholder="https://t.me/…"></div></div><label class="lbl">Website</label><input class="fi" placeholder="https://…"></div>
+      <label class="lbl">Initial buy (SOL, optional, max 20)</label>
+      <div class="buys" id="buys"><button class="chip on" data-v="0">None</button><button class="chip" data-v=".1">0.1 SOL</button><button class="chip" data-v=".5">0.5 SOL</button><button class="chip" data-v="1">1 SOL</button></div>
+      <div class="sum">
+        <div class="row2"><span>Operating reserve → coin's fee wallet</span><b>0.02 SOL</b></div>
+        <div class="row2"><span>Initial buy (tokens go to you)</span><b id="sBuy">0 SOL</b></div>
+        <div class="row2"><span>Network + pump.fun rent (approx.)</span><b>~0.025 SOL</b></div>
+        <div class="row2"><span>Total from your wallet</span><b id="sTot">~0.045 SOL</b></div>
+      </div>
+      <label class="agree"><input type="checkbox" id="agree"><span>I understand this coin's pump.fun creator fees go to its own poopball fee wallet, not mine: 80% buy the coin and drop it to active trader wallets, 20% buy and burn $POOPBALL. Drops are not endorsements by the people who get them. Nothing here promises volume, price or holders.</span></label>
+      <button class="btn pri" id="launchBtn" style="width:100%" disabled>Connect wallet &amp; launch</button>
+    </div>
+    <div>
+      <div class="card get">
+        <div class="lbl" style="margin-top:0">What you get</div>
+        <p><b>A real pump.fun coin.</b> Created on pump.fun from your own wallet. You sign it and own the launch.</p>
+        <p><b>Fees routed from block one.</b> The coin's pump.fun creator is its own poopball fee wallet, so every creator fee lands where only the engine can spend it. Nobody has to set anything up later.</p>
+        <p><b>80% → holders.</b> Fees buy your coin and drop it into active trader wallets that don't hold it yet, one drop per wallet.</p>
+        <p><b>20% → $POOPBALL burn.</b> The rest buys $POOPBALL and burns exactly what it bought.</p>
+        <p style="margin:0"><b>Starts right away, tracked live.</b> The reserve you send with the launch switches the engine on. Holders, wallets reached and retention show up on your coin's page.</p>
+      </div>
+      <div class="warnbox"><b>[!] Creator fees don't go to your wallet</b>All of this coin's creator fees go to its poopball fee wallet and run through the 80/20 engine. Nobody can withdraw that wallet through the site. Want to keep your fees? Launch on pump.fun yourself and use <a href="#/register" style="text-decoration:underline">Register coin</a> with fee sharing instead.</div>
+    </div>
+  </div>
+  <footer data-foot></footer>
+</section>
+
+<!-- ================= REGISTER ================= -->
+<section class="page" data-page="register">
+  <div class="phead"><div class="ico"><svg viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 10h6M9 14h6M9 18h3"/></svg></div>
+    <div><span class="eyebrow">Register</span><h1>Turn fees into holders</h1></div></div>
+  <div class="two">
+    <div class="card form">
+      <p class="lead" style="margin:0">Paste a pump.fun contract address. No wallet connection needed. poopball checks the coin on-chain, makes its own fee wallet and shows you how to route creator fees to it.</p>
+      <div class="inrow"><input class="inp" id="caIn" placeholder="pump.fun contract address (…pump)" spellcheck="false"><button class="btn pri" id="caCheck">Check coin</button></div>
+      <ul class="checklist" id="caList"></ul>
+      <div id="caOut" hidden>
+        <div class="lbl">Your coin's fee wallet</div>
+        <div class="fw"><span id="caFw"></span><button id="caCopy">Copy</button></div>
+        <ol class="ol">
+          <li>Open your coin on pump.fun and go to creator-fee sharing.</li>
+          <li>Add the fee wallet above as a shareholder (any share you like), or just send SOL to it.</li>
+          <li>The first 0.02 SOL becomes its reserve for network fees. After that, every 0.05 SOL rolls a round.</li>
+        </ol>
+      </div>
+      <div class="sm" style="margin-top:14px">Demo: the check is simulated and the fee wallet is a placeholder. Don't send SOL to it.</div>
+    </div>
+    <div class="card get">
+      <div class="lbl" style="margin-top:0">What gets checked</div>
+      <p><b>It's a pump.fun coin.</b> Paired with SOL, on the bonding curve or graduated.</p>
+      <p><b>No freeze authority.</b> Otherwise the drops could be frozen in people's wallets.</p>
+      <p><b>Name and logo.</b> Read from the chain, shown on your coin's page.</p>
+      <p style="margin:0"><b>A key only the engine holds.</b> The fee wallet's key is generated and encrypted on the server and never shown to anyone, including you.</p>
+    </div>
+  </div>
+  <footer data-foot></footer>
+</section>
+
+<!-- ================= EXPLORE ================= -->
+<section class="page" data-page="explore">
+  <div class="phead"><div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg></div>
+    <div><span class="eyebrow">Directory</span><h1>Choose your coin</h1></div></div>
+  <div class="toolbar">
+    <div id="exChips" style="display:flex;gap:8px;flex-wrap:wrap">
+      <button class="chip on" data-f="all">All</button><button class="chip" data-f="dist">Distributing</button><button class="chip" data-f="wait">Awaiting funds</button><button class="chip" data-f="pause">Paused</button>
+    </div>
+    <select class="sel" id="exSort">
+      <option value="reached">Most wallets reached</option><option value="holders">Most holders</option><option value="growth">Fastest growth</option><option value="dist">Highest drop volume</option><option value="new">Recently registered</option>
+    </select>
+  </div>
+  <div class="coins" id="exGrid"></div>
+  <footer data-foot></footer>
+</section>
+
+<!-- ================= NETWORK ================= -->
+<section class="page" data-page="network">
+  <div class="phead"><div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg></div>
+    <div><span class="eyebrow">Holder network · live</span><h1>Every wallet, every drop</h1></div></div>
+  <select class="sel" id="netSel" style="margin-bottom:12px"></select>
+  <p class="sm">Coverage = reached wallets that are in the eligible index ÷ eligible wallets active in the last 90 days. The index is what poopball has seen on-chain, not all of Solana.</p>
+  <div class="tiles">
+    <div class="card tile"><span>Eligible active wallets</span><b id="nElig">0</b></div>
+    <div class="card tile hot"><span>Wallets reached</span><b id="nReach">0</b></div>
+    <div class="card tile"><span>Coverage</span><b id="nCov">0%</b></div>
+    <div class="card tile"><span>Active rounds</span><b id="nRounds">0</b></div>
+  </div>
+  <div class="net">
+    <div class="card netball">
+      <div class="hd">The holder poopball<span class="live">live</span></div>
+      <canvas id="netCv"></canvas>
+      <div class="netleg"><span><i style="background:#8c5226"></i>In the ball · reached (<b id="nIn">0</b>)</span><span><i style="background:#f3e3cd;box-shadow:inset 0 0 0 1px #dcc2a0"></i>Loose · not reached yet (<b id="nOut">0</b>)</span></div>
+      <div class="sm" style="text-align:center;margin-top:6px">500 most recently active wallets · hover one</div>
+    </div>
+    <div class="card recip"><div class="hd">RECENT RECIPIENTS</div><div id="recips"></div></div>
+  </div>
+  <footer data-foot></footer>
+</section>
+
+<!-- ================= LEADERBOARD ================= -->
+<section class="page" data-page="leaderboard">
+  <div class="phead"><div class="ico"><svg viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3"/></svg></div>
+    <div><span class="eyebrow">Leaderboard</span><h1>Whose ball is biggest</h1></div></div>
+  <div class="toolbar"><div id="lbChips" style="display:flex;gap:8px"><button class="chip" data-r="d">24h</button><button class="chip" data-r="w">7d</button><button class="chip on" data-r="a">All time</button></div></div>
+  <p class="sm">Holders and 24h growth are current values; the other columns follow the selected range.</p>
+  <div class="card tblwrap"><table class="tbl"><thead><tr><th>#</th><th>Coin</th><th class="r">Wallets reached ↓</th><th class="r">Retained</th><th class="r">Dropped</th><th class="r">Holders</th><th class="r">24h growth</th><th>Status</th></tr></thead><tbody id="lbBody"></tbody></table></div>
+  <footer data-foot></footer>
+</section>
+
+<!-- ================= HOW ================= -->
+<section class="page" data-page="how">
+  <span class="eyebrow">How it works</span>
+  <h1>Small poop. Big ball.</h1>
+  <p class="lead">poopball turns a coin's creator fees into a steady stream of tiny token drops to active Solana traders who don't hold it yet. Recipients don't connect, sign up or claim anything. Each new holder can bring trades, trades bring fees, and fees roll the next, bigger round.</p>
+
+  <div class="sec why" style="margin-top:40px">
+    <div>
+      <span class="num">00</span><div class="eyebrow" style="margin-top:12px">Why it compounds</div><h2>The loop</h2>
+      <div class="loopcards" style="margin-top:16px">
+        <div class="card"><span class="num">01</span><h4>Volume makes fees</h4><p>Every buy and sell of your coin pays a creator fee on pump.fun. You point those fees at your poopball wallet.</p></div>
+        <div class="card"><span class="num">02</span><h4>Fees make holders</h4><p>The pet spends the fees on your coin and spreads it across active wallets that never held it.</p></div>
+        <div class="card"><span class="num">03</span><h4>Holders make volume</h4><p>A wallet holding your coin sees it in its portfolio. Some of those people look, trade and share.</p></div>
+        <div class="card"><span class="num">04</span><h4>Volume makes bigger rounds</h4><p>More volume, more fees, a bigger next round. Each lap reaches wallets the last one never did.</p></div>
+      </div>
+      <div class="honestbox"><b>Honest poop</b><p>The loop only turns while people trade. Recipients can sell, and nothing guarantees volume, price or holders. poopball makes the mechanism automatic and checkable, not the outcome.</p></div>
+    </div>
+    <div class="card loopbox"><div class="loop" data-loop></div></div>
+  </div>
+
+  <div class="sec">
+    <span class="num">01</span><div class="eyebrow" style="margin-top:12px">Example</div><h2>One round, illustrated</h2>
+    <div class="card scene" style="margin-top:16px"><div class="stage" data-scene></div></div>
+  </div>
+
+  <div class="sec">
+    <span class="num">02</span><div class="eyebrow" style="margin-top:12px">The mechanics</div><h2>Step by step</h2>
+    <div class="mech" style="margin-top:16px">
+      <div class="card"><span class="num">01</span><h4>Register your coin</h4><p>Paste the pump.fun contract address. poopball checks on-chain that it's a SOL-paired pump.fun coin with no freeze authority, reads its name and logo, and makes a dedicated fee wallet. Its key is generated and encrypted on the server and never shown to anyone.</p></div>
+      <div class="card"><span class="num">02</span><h4>Feed it: route your creator fees</h4><p>Add the fee wallet as a shareholder in pump.fun's creator-fee sharing, or send SOL to it directly. Only the coin's creator can do either, poopball can't redirect fees by itself. The first 0.02 SOL stays in the wallet as a reserve for network fees.</p></div>
+      <div class="card"><span class="num">03</span><h4>It eats: poopball buys your coin</h4><p>Every finalized deposit is booked once. Network costs come off first, then all of the rest goes to holder growth. When that reaches 0.05 SOL, a round buys your coin on its bonding curve, or through Jupiter after graduation. Every buy is simulated first and capped for slippage.</p></div>
+      <div class="card"><span class="num">04</span><h4>It poops: drops to new wallets</h4><p>The bought tokens are split equally between active traders that don't hold your coin, about $0.001 each. A wallet can get a registered coin only once, and the database enforces it. Every batch is confirmed on-chain and checked recipient by recipient before it's recorded.</p></div>
+      <div class="card"><span class="num">05</span><h4>It rolls bigger: the loop repeats</h4><p>New holders are new eyes on the chart. Trading makes creator fees, fees fund the next round, and the next round reaches new wallets again. Amounts too small for a round wait in the stomach until there's enough.</p></div>
+      <div class="card"><span class="num">06</span><h4>Every fee goes into the ball</h4><p>100% of a registered coin's net fees buy that coin and drop it to traders. No skim, no buyback: every lamport works for your holders, and every buy and drop is on Solscan. Coins launched through poopball split 80% holder growth / 20% $POOPBALL buy &amp; burn.</p></div>
+    </div>
+  </div>
+
+  <div class="sec defs">
+    <div class="card"><div class="eyebrow">Definitions</div><h3 style="margin-top:8px">Who counts as a wallet to poop on</h3>
+      <p class="sm">An active trader wallet in poopball's index. The indexer reads recent pump.fun and PumpSwap trades from chain and records who traded. A wallet is eligible when, in the last 90 days, it:</p>
+      <ul class="dl"><li>made at least 2 buys or sells</li><li>is a plain wallet, not a program, PDA or pool account</li><li>stayed under 3,000 trades, and under 25 in any single minute (bot filter)</li><li>isn't on the exclusion list: exchanges, LPs, known bots, opted-out wallets</li></ul>
+      <p class="sm" style="margin:0">It's a guess from behaviour. Eligible means the wallet acts like an active trader, not that a human is behind it.</p></div>
+    <div class="card"><div class="eyebrow">Honest poop</div><h3 style="margin-top:8px">What poopball doesn't promise</h3>
+      <ul class="dl"><li>No trading volume, price movement or permanent holders.</li><li>Wallets reached ≠ holders. "Retained" counts recipients that still hold today.</li><li>Coverage is measured against poopball's own index, never all of Solana.</li><li>A new token account costs ~0.002 SOL of rent, far more than a $0.001 drop. That cost is shown, never hidden.</li></ul>
+      <p class="sm" style="margin:0">Don't want drops? Opt out with one signature.</p></div>
+  </div>
+  <footer data-foot></footer>
+</section>
+</main>
+
+<div class="tip" id="tip"></div>
+<div class="toast" id="toast"></div>
+
+<script>
+// ============ helpers ============
+const $ = id => document.getElementById(id);
+const B58 = '123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz';
+const rnd = (s => () => (s = (s * 16807) % 2147483647) / 2147483647)(20261217);   // seeded: same demo data each load
+const wallet = (r = Math.random) => Array.from({ length: 44 }, () => B58[r() * 58 | 0]).join('');
+const short = w => w.slice(0, 4) + '…' + w.slice(-4);
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const fmt = n => Math.round(n).toLocaleString('en-US');
+const kfmt = n => n >= 1e6 ? (n / 1e6).toFixed(2) + 'M' : n >= 1e3 ? (n / 1e3).toFixed(1) + 'K' : String(Math.round(n));
+const usd = n => '$' + (n >= 1e6 ? (n / 1e6).toFixed(2) + 'M' : n >= 1e3 ? (n / 1e3).toFixed(1) + 'K' : n.toFixed(2));
+const center = el => { const r = el.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; };
+const bump = (el, cls) => { el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); };
+const ago = s => s < 60 ? 'just now' : s < 3600 ? (s / 60 | 0) + 'm ago' : s < 86400 ? (s / 3600 | 0) + 'h ago' : (s / 86400 | 0) + 'd ago';
+function toast(t) { const e = $('toast'); e.textContent = t; e.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => e.classList.remove('on'), 3200); }
+const BUDDY = '<svg viewBox="0 0 40 44"><ellipse cx="20" cy="42" rx="13" ry="2.4" fill="rgba(110,64,26,.15)"/><rect x="5" y="12" width="30" height="28" rx="9" fill="#f4e9dc" stroke="#e3cfb6" stroke-width="1.2"/><path d="M8 13 Q20 2 32 13" fill="#e9d6bf"/><rect x="24" y="22" width="11" height="9" rx="4" fill="#e3cfb6"/><circle cx="29" cy="26.5" r="1.8" fill="#c9ab88"/><circle cx="13" cy="24" r="2.2" fill="#3a2313"/><circle cx="20" cy="24" r="2.2" fill="#3a2313"/><circle cx="13.7" cy="23.3" r=".7" fill="#fff"/><circle cx="20.7" cy="23.3" r=".7" fill="#fff"/><path d="M14 30 Q16.5 32 19 30" fill="none" stroke="#3a2313" stroke-width="1.2" stroke-linecap="round"/></svg>';
+document.querySelectorAll('[data-buddy]').forEach(e => e.innerHTML = BUDDY);
+
+// poop texture, painted once and shared through a CSS variable
+(() => {
+  const S = 256, c = document.createElement('canvas'); c.width = c.height = S;
+  const g = c.getContext('2d');
+  const base = g.createRadialGradient(S * .4, S * .38, 10, S / 2, S / 2, S * .6);
+  base.addColorStop(0, '#b77a44'); base.addColorStop(.6, '#8c5226'); base.addColorStop(1, '#5e3212');
+  g.fillStyle = base; g.fillRect(0, 0, S, S);
+  for (let i = 0; i < 60; i++) { g.fillStyle = Math.random() < .5 ? 'rgba(60,28,8,.10)' : 'rgba(225,170,115,.10)'; g.beginPath(); g.arc(Math.random() * S, Math.random() * S, 8 + Math.random() * 26, 0, 7); g.fill(); }
+  for (let i = 0; i < 9000; i++) { const lt = Math.random() < .45; g.fillStyle = lt ? `rgba(240,195,145,${.15 + Math.random() * .35})` : `rgba(45,20,5,${.15 + Math.random() * .4})`; g.beginPath(); g.arc(Math.random() * S, Math.random() * S, .5 + Math.random() * 1.4, 0, 7); g.fill(); }
+  document.documentElement.style.setProperty('--tex', `url(${c.toDataURL()})`);
+})();
+
+// drifting crumbs in the background
+for (let i = 0; i < 18; i++) { const s = document.createElement('i'); s.style.left = Math.random() * 100 + '%'; s.style.animationDuration = 14 + Math.random() * 16 + 's'; s.style.animationDelay = -Math.random() * 30 + 's'; const z = 3 + Math.random() * 4; s.style.width = s.style.height = z + 'px'; $('specks').appendChild(s); }
+
+// ============ demo data ============
+const NAMES = [['poopball', 'POOPBALL'], ['Turdle', 'TURD'], ['Plop', 'PLOP'], ['Brown Note', 'BRWN'], ['Number Two', 'NO2'], ['Fudge Cat', 'FUDGE'], ['Dung Beetle', 'BEETL'], ['Corn Kernel', 'CORN'], ['Log Ride', 'LOG'], ['Pooch', 'POOCH'], ['Stinky Inu', 'STINK'], ['Flush', 'FLUSH'], ['Squat Club', 'SQUAT'], ['Mudpie', 'MUD'], ['Rolly', 'ROLLY'], ['Bean Dip', 'BEAN'], ['Gassy', 'GAS'], ['Potty', 'POTTY']];
+const COINS = NAMES.map(([name, tk], i) => {
+  const reached = Math.round(i === 0 ? 48213 : 26000 * Math.pow(.72, i) * (.7 + rnd() * .6) + 40);
+  const ret = i === 0 ? .71 : .15 + rnd() * .75;
+  const status = i === 0 ? 'dist' : i === 5 ? 'pause' : (i === 13 || i === 16) ? 'wait' : 'dist';
+  return { i, name, tk, status, reached, ret, retained: Math.round(reached * ret), holders: Math.round(reached * (.35 + rnd() * 2.4)), dist: reached * .001,
+    mcap: 1200 + Math.pow(rnd(), 3) * 900000, vol: rnd() < .4 ? 0 : Math.pow(rnd(), 2) * 120000, growth: Math.round(rnd() * reached * .05), reg: rnd() * 30, hue: Math.round(rnd() * 360) };
+});
+const STATUS = { dist: ['dist', 'Distributing'], wait: ['wait', 'Awaiting funds'], pause: ['pause', 'Paused'] };
+const av = (c, s = '') => `<span class="av ${s}" style="background:linear-gradient(135deg,hsl(${c.hue} 55% 62%),hsl(${c.hue + 30} 50% 42%))">${c.tk[0]}</span>`;
+const badge = c => `<span class="badge ${STATUS[c.status][0]}">${STATUS[c.status][1]}</span>`;
+function coinCard(c) {
+  return `<div class="card cc"><div class="hd">${av(c)}<div><div class="nm">${c.name}</div><div class="tk">$${c.tk}</div></div>${badge(c)}</div>
+  <div class="kv"><div><span>Wallets reached</span><b>${fmt(c.reached)}</b></div><div><span>Holders</span><b>${kfmt(c.holders)}</b></div>
+  <div><span>Retained</span><b>${fmt(c.retained)}</b></div><div><span>Dropped</span><b>${usd(c.dist)}</b></div>
+  <div><span>Market cap</span><b>${usd(c.mcap)}</b></div><div><span>Volume 24h</span><b>${usd(c.vol)}</b></div></div>
+  <div class="ret"><div class="k"><span>RETENTION</span><b>${Math.round(c.ret * 100)}%</b></div><div class="bar"><b style="width:${c.ret * 100}%"></b></div></div></div>`;
+}
+
+// global counters (the scene's pickups feed them too)
+const G = { total: COINS.reduce((a, c) => a + c.reached, 0), coins: 214, tokens: 9.41e6 };
+function paintG() {
+  $('cTotal').textContent = fmt(G.total); $('tWallets').textContent = fmt(G.total); $('tCoins').textContent = G.coins;
+  $('tTokens').textContent = (G.tokens / 1e6).toFixed(2) + 'M'; $('tValue').textContent = usd(G.total * .001);
+}
+function addHolders(n) { G.total += n; G.tokens += n * (18 + Math.random() * 30); paintG(); }
+
+// ============ ticker + feed ============
+const EVT = [];
+function makeEvent(age = 0) {
+  const c = COINS[Math.random() * COINS.length | 0], r = Math.random();
+  const e = r < .12 ? { t: 'NEW', m: `<b>$${c.tk}</b> registered` }
+    : r < .55 ? { t: 'FEES', m: `<b>$${c.tk}</b> received ${(Math.random() * .3).toFixed(4)} SOL in fees` }
+    : r < .8 ? { t: 'ROUND', m: `<b>$${c.tk}</b> round #${20 + (Math.random() * 140 | 0)} done: ${12 + (Math.random() * 160 | 0)} wallets reached` }
+    : { t: 'DROP', m: `<b>${short(wallet())}</b> got <b>$${c.tk}</b>` };
+  e.at = Date.now() / 1000 - age; return e;
+}
+for (let i = 0; i < 9; i++) EVT.push(makeEvent(60 * (i * i * 9 + i * 40 + 20)));
+function paintFeed() {
+  $('feed').innerHTML = EVT.slice(0, 9).map(e => `<div class="ev"><span class="t ${e.t}">${e.t}</span><span class="msg">${e.m}</span><span class="ago">${ago(Date.now() / 1000 - e.at)}</span></div>`).join('');
+}
+$('ticker').innerHTML = (s => s + s)(EVT.concat(Array.from({ length: 8 }, () => makeEvent(500))).map(e => `<span>${e.m.replace(/<\/?b>/g, '')}</span>`).join(''));
+setInterval(() => { EVT.unshift(makeEvent()); EVT.length = 20; paintFeed(); }, 5200);
+
+// ============ the loop diagram ============
+const LOOP = [['Volume', 'People trade your coin'], ['Creator fees', 'Every trade pays a fee'], ['Buy', 'The pet eats, buys your coin'], ['Drop', 'Poops it to wallets that don\'t hold it'], ['New holders', 'More eyes on the chart']];
+document.querySelectorAll('[data-loop]').forEach(el => {
+  el.innerHTML = `<svg class="ring" viewBox="0 0 100 100"><circle cx="50" cy="50" r="38" fill="none" stroke="#ecd5b8" stroke-width=".6" stroke-dasharray="2 2.2"/><path d="M88 50 l-2.4 -2.4 M88 50 l2.4 -2.4" stroke="#c98545" stroke-width=".7" stroke-linecap="round"/><path d="M12 50 l-2.4 2.4 M12 50 l2.4 2.4" stroke="#c98545" stroke-width=".7" stroke-linecap="round"/></svg>
+  <div class="mid"><span class="pb"></span>bigger every lap</div>` +
+    LOOP.map(([h, s], i) => { const a = -Math.PI / 2 + i * 2 * Math.PI / 5; return `<div class="node" style="left:${50 + 38 * Math.cos(a)}%;top:${50 + 38 * Math.sin(a)}%;animation-delay:${i * 1.5}s"><b>${h}</b><span>${s}</span></div>`; }).join('');
+});
+
+// ============ the hill scene (used on Home and How it works) ============
+const PET = id => `<svg class="pet" viewBox="0 0 200 190" aria-hidden="true"><defs>
+  <radialGradient id="gB${id}" cx=".36" cy=".3" r=".8"><stop offset="0" stop-color="#f6cf9c"/><stop offset=".55" stop-color="#e0a463"/><stop offset="1" stop-color="#b8743a"/></radialGradient>
+  <radialGradient id="gT${id}" cx=".5" cy=".35" r=".7"><stop offset="0" stop-color="#fffaf2"/><stop offset="1" stop-color="#f3dcc0"/></radialGradient></defs>
+  <ellipse cx="100" cy="182" rx="70" ry="7" fill="rgba(110,64,26,.16)"/>
+  <circle cx="52" cy="46" r="18" fill="#d99a58"/><circle cx="52" cy="46" r="9" fill="#f1ab92"/><circle cx="148" cy="46" r="18" fill="#d99a58"/><circle cx="148" cy="46" r="9" fill="#f1ab92"/>
+  <path d="M100 28 C160 28 188 76 188 120 C188 160 154 176 100 176 C46 176 12 160 12 120 C12 76 40 28 100 28Z" fill="url(#gB${id})"/>
+  <ellipse cx="100" cy="140" rx="52" ry="32" fill="url(#gT${id})"/>
+  <path d="M52 66 Q68 50 90 47" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".55"/>
+  <ellipse cx="50" cy="118" rx="14" ry="8" fill="#f39a82" opacity=".45"/><ellipse cx="150" cy="118" rx="14" ry="8" fill="#f39a82" opacity=".45"/>
+  <ellipse cx="74" cy="96" rx="9" ry="12" fill="#2a160a"/><ellipse cx="126" cy="96" rx="9" ry="12" fill="#2a160a"/>
+  <circle cx="77" cy="91" r="3.2" fill="#fff"/><circle cx="129" cy="91" r="3.2" fill="#fff"/>
+  <ellipse class="mouth" cx="100" cy="124" rx="14" ry="4" fill="#5b2a14"/></svg>`;
+const NS = 'http://www.w3.org/2000/svg';
+const ROUND = 0.05, MAXN = 7;
+let sceneId = 0;
+
+function Scene(stage) {
+  const id = ++sceneId;
+  stage.innerHTML = `<svg class="hill" aria-hidden="true"><g class="bg"></g><path class="hg" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round"/><path class="hf" fill="url(#gS${id})"/><path class="hl" fill="none" stroke="#e8d2b6" stroke-width="1.6"/>
+    <defs><linearGradient id="gS${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffdf9"/><stop offset="1" stop-color="#f6ecdf"/></linearGradient></defs></svg>
+    ${PET(id)}<div class="ball"><div class="bd"><div class="tx"></div></div></div>
+    <div class="sto"><div class="k"><span>Stomach (fees)</span><span class="st">0.000 / 0.050</span></div><div class="bar"><b></b></div></div>
+    <div class="state">eating fees</div>
+    <div class="fin"><b>Fees in</b><span>the ball is bought with creator fees</span></div>
+    <div class="legend"><span class="lw">${BUDDY}</span>= a wallet not holding yet</div>
+    <div class="illo">ILLUSTRATION · NOT LIVE DATA</div>`;
+  const q = s => stage.querySelector(s);
+  const pet = q('.pet'), ballEl = q('.ball'), tex = q('.tx'), mouth = q('.mouth'), fin = q('.fin'), stateEl = q('.state');
+  let H = { k: 1 }, ball = null, wallets = [], stomach = 0, busy = false;
+  const radius = n => (18 + 13 * Math.sqrt(n)) * H.k;
+  const visible = () => stage.offsetParent !== null && stage.clientWidth > 0;
+
+  function layout() {
+    const W = stage.clientWidth, Ht = stage.clientHeight;
+    if (!W) return;
+    H.k = Math.max(.6, Math.min(1.15, Ht / 420));
+    const petW = Math.min(118, W * .19), petL = W * .04;
+    const bx = petL + petW * .92 + radius(MAXN);
+    const yTop = Ht * .44, yBot = Ht * 1.02, x0 = bx + radius(MAXN) * .55;
+    H = { W, Ht, yTop, yBot, x0, petW, bx, k: H.k };
+    H.y = x => x <= x0 ? yTop : yTop + (yBot - yTop) * (t => t * t * (3 - 2 * t))(Math.min(1, (x - x0) / (W * 1.05 - x0)));
+    let d = `M-10 ${yTop}`;
+    for (let x = 0; x <= W + 10; x += 6) d += ` L${x} ${H.y(x).toFixed(1)}`;
+    q('.hl').setAttribute('d', d); q('.hg').setAttribute('d', d);
+    q('.hf').setAttribute('d', d + ` L${W + 10} ${Ht + 10} L-10 ${Ht + 10}Z`);
+    q('.hill').setAttribute('viewBox', `0 0 ${W} ${Ht}`);
+    const bg = q('.bg'); bg.innerHTML = '';
+    const add = (tag, a) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, a[k]); bg.appendChild(e); };
+    add('path', { d: `M0 ${Ht * .3} Q${W * .2} ${Ht * .14} ${W * .45} ${Ht * .26} T${W} ${Ht * .16} V${Ht} H0Z`, fill: '#f6e9d8' });
+    add('path', { d: `M0 ${Ht * .42} Q${W * .3} ${Ht * .3} ${W * .6} ${Ht * .38} T${W} ${Ht * .3} V${Ht} H0Z`, fill: '#faf1e6' });
+    for (const [fx, fy, s] of [[.5, .3, 1], [.58, .31, .7], [.8, .22, .9], [.88, .25, .65], [.36, .33, .6]]) {
+      const x = W * fx, y = Ht * fy, h = 26 * s;
+      add('path', { d: `M${x} ${y - h} L${x + h * .42} ${y} L${x - h * .42} ${y}Z`, fill: '#e9d4ba', opacity: .8 });
+    }
+    pet.style.width = petW + 'px'; pet.style.left = petL + 'px'; pet.style.top = (yTop - petW * .95 + 4) + 'px';
+    placeWallets();
+    if (ball && !ball.rolling) park();
+  }
+  function newBall() {
+    ball = { n: 0, r: radius(0), x: 0, rot: 0, rolling: false };
+    park(); ballEl.style.opacity = 1;
+    ballEl.firstElementChild.animate([{ transform: 'scale(0)' }, { transform: 'scale(1)' }], { duration: 450, easing: 'cubic-bezier(.3,1.6,.5,1)' });
+    fin.style.opacity = 1;
+  }
+  function park() {
+    if (!H.y) return;                                              // page still hidden: laid out once it shows
+    ball.r = radius(ball.n); ball.x = H.bx; draw();
+    fin.style.left = (H.bx + radius(MAXN) + 22) + 'px'; fin.style.top = (H.yTop - radius(MAXN) * 1.6) + 'px';
+  }
+  function draw() {
+    const d = ball.r * 2;
+    ballEl.style.transform = `translate(${ball.x - ball.r}px,${H.y(ball.x) - d}px) scale(${d / 200})`;
+    tex.style.transform = `rotate(${ball.rot}rad)`;
+  }
+  function newWallets(n) {
+    wallets.forEach(w => w.el.remove());
+    wallets = Array.from({ length: n }, (_, i) => {
+      const el = document.createElement('div'); el.className = 'wal in'; el.innerHTML = BUDDY; el.style.animationDelay = i * 70 + 'ms';
+      stage.appendChild(el); return { el, got: false, f: (i + .5) / n };
+    });
+    placeWallets();
+  }
+  function placeWallets() {
+    for (const w of wallets) { if (w.got) continue; const x = H.x0 + 30 + (H.W * .97 - H.x0 - 30) * w.f; w.x = x; w.el.style.left = x + 'px'; w.el.style.top = H.y(x) + 'px'; }
+  }
+  function paintSto() { q('.sto .bar b').style.width = Math.min(100, stomach / ROUND * 100) + '%'; q('.sto .st').textContent = `${stomach.toFixed(3)} / 0.050`; }
+  function setState(s, go) { stateEl.textContent = s; stateEl.classList.toggle('go', !!go); }
+  function fly(el, a, b, ms, lift = 100) {
+    document.body.appendChild(el);
+    const mx = (a.x + b.x) / 2, my = Math.min(a.y, b.y) - lift;
+    return el.animate([{ transform: `translate(${a.x}px,${a.y}px) translate(-50%,-50%) scale(.6)` }, { transform: `translate(${mx}px,${my}px) translate(-50%,-50%) scale(1.1)`, offset: .5 },
+      { transform: `translate(${b.x}px,${b.y}px) translate(-50%,-50%) scale(.8)` }], { duration: ms, easing: 'cubic-bezier(.3,.6,.4,1)' }).finished.then(() => el.remove());
+  }
+  // a fee drops in from the top-left and the pet catches it
+  function feed() {
+    if (busy || !visible()) return;
+    const r = stage.getBoundingClientRect();
+    if (r.bottom < 0 || r.top > innerHeight) return;
+    const c = document.createElement('div'); c.className = 'coin';
+    mouth.setAttribute('ry', 11);
+    fly(c, { x: r.left + 20 + Math.random() * r.width * .25, y: r.top + 8 }, center(mouth), 650, 30).then(() => {
+      mouth.setAttribute('ry', 4); bump(pet, 'chomp');
+      if (busy) return;
+      stomach += .004 + Math.random() * .006; paintSto();
+      if (stomach >= ROUND) round();
+    });
+  }
+  async function round() {
+    busy = true;
+    const n = H.W < 520 ? 4 + (Math.random() * 2 | 0) : 5 + (Math.random() * 3 | 0);
+    newWallets(n); setState('buying the coin…', true);
+    await sleep(700);
+    stomach = 0; paintSto();
+    setState('pooping into the ball', true);
+    for (let k = 0; k < n; k++) {
+      bump(pet, 'poop');
+      const pr = pet.getBoundingClientRect(), br = ballEl.getBoundingClientRect();
+      const m = document.createElement('div'); m.className = 'mini';
+      await fly(m, { x: pr.left + pr.width * .72, y: pr.top + pr.height * .78 }, { x: br.left + br.width * .5, y: br.top + br.height * .3 }, 420, 50);
+      ball.n++; park(); bump(ballEl, 'hit');
+      await sleep(90);
+    }
+    await sleep(300);
+    setState('rolling down, picking up wallets', true); fin.style.opacity = 0;
+    await roll();
+    await sleep(500);
+    newBall(); setState('eating fees'); busy = false;
+  }
+  function roll() {
+    return new Promise(done => {
+      ball.rolling = true;
+      let v = 30, last = performance.now();
+      const step = now => {
+        const dt = Math.min(.04, (now - last) / 1000); last = now;
+        const slope = (H.y(ball.x + 2) - H.y(ball.x - 2)) / 4;
+        v += (40 + 900 * Math.sin(Math.atan(slope))) * dt;
+        ball.x += v * dt / Math.sqrt(1 + slope * slope);
+        ball.r += (radius(ball.n) - ball.r) * Math.min(1, dt * 10);
+        ball.rot += v * dt / ball.r;
+        draw();
+        for (const w of wallets) if (!w.got && ball.x + ball.r * .55 >= w.x) pickUp(w, v);
+        if (ball.x - ball.r > H.W + 10 || !visible()) { wallets.forEach(w => w.got || w.el.remove()); ballEl.style.opacity = 0; ball.rolling = false; done(); return; }
+        requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    });
+  }
+  function pickUp(w, v) {
+    w.got = true; ball.n++; addHolders(1);
+    const ahead = v * .32, tx = ball.x + ahead - w.x, ty = (H.y(ball.x + ahead) - ball.r) - H.y(w.x);
+    w.el.animate([{ transform: 'translate(-50%,-100%) rotate(0deg) scale(1)', opacity: 1 }, { transform: 'translate(-50%,-185%) rotate(-25deg) scale(1)', opacity: 1, offset: .35 },
+      { transform: `translate(calc(-50% + ${tx}px), calc(-50% + ${ty}px)) rotate(-140deg) scale(.15)`, opacity: 0 }], { duration: 520, easing: 'ease-in', fill: 'forwards' })
+      .finished.then(() => w.el.remove());
+    bump(ballEl, 'hit');
+    const tag = document.createElement('div'); tag.className = 'plus'; tag.textContent = '+1 holder';
+    const c = center(w.el); document.body.appendChild(tag);
+    tag.animate([{ transform: `translate(${c.x}px,${c.y - 30}px) translate(-50%,-50%)`, opacity: 0 }, { opacity: 1, offset: .2 },
+      { transform: `translate(${c.x}px,${c.y - 76}px) translate(-50%,-50%)`, opacity: 0 }], { duration: 1300, easing: 'ease-out' }).finished.then(() => tag.remove());
+  }
+  new ResizeObserver(layout).observe(stage);
+  layout(); newBall(); paintSto();
+  (function loop() { feed(); setTimeout(loop, 260 + Math.random() * 300); })();
+}
+document.querySelectorAll('[data-scene]').forEach(s => Scene(s));
+
+// ============ "every holder sticks" ============
+(() => {
+  const box = $('stick'), core = $('stickBall');
+  let size = 90, n = 0;
+  setInterval(() => {
+    if (box.offsetParent === null) return;
+    const r = box.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return;
+    const W = box.clientWidth, Ht = box.clientHeight, a = Math.random() * Math.PI * 2;
+    const sx = W / 2 + Math.cos(a) * W * .46, sy = Ht * .52 + Math.sin(a) * Ht * .44;
+    const el = document.createElement('div'); el.className = 'wal in'; el.innerHTML = BUDDY;
+    el.style.left = sx + 'px'; el.style.top = sy + 'px'; box.appendChild(el);
+    setTimeout(() => {
+      el.classList.remove('in');
+      el.animate([{ transform: 'translate(-50%,-100%) rotate(0) scale(1)', opacity: 1 }, { transform: `translate(calc(-50% + ${W / 2 - sx}px), calc(-50% + ${Ht * .52 - sy}px)) rotate(-200deg) scale(.2)`, opacity: 0 }],
+        { duration: 700, easing: 'cubic-bezier(.5,0,.8,.5)', fill: 'forwards' }).finished.then(() => {
+          el.remove(); n++; $('stickN').textContent = n;
+          size = size >= 190 ? 90 : size + 6; core.style.fontSize = size + 'px';
+          bump(core, 'hit'); core.animate([{ transform: 'translate(-50%,-50%) scale(1.08,.92)' }, { transform: 'translate(-50%,-50%)' }], { duration: 300 });
+        });
+    }, 650);
+  }, 700);
+})();
+
+// ============ lookup ============
+function hash(s) { let h = 2166136261; for (const ch of s) { h ^= ch.charCodeAt(0); h = Math.imul(h, 16777619); } return h >>> 0; }
+const isAddr = s => /^[1-9A-HJ-NP-Za-km-z]{32,44}$/.test(s);
+$('lkBtn').onclick = () => {
+  const w = $('lkIn').value.trim(), out = $('lkRes');
+  if (!isAddr(w)) { out.innerHTML = `<div class="idle" style="color:var(--bad)">THAT'S NOT A SOLANA ADDRESS</div>`; return; }
+  const h = hash(w), inIdx = h % 10 < 7, elig = inIdx && h % 7 < 5, got = elig ? COINS.filter((c, i) => (h >> i) % 5 === 0).slice(0, 4) : [];
+  out.innerHTML = `<div class="row2"><span>Wallet</span><b>${short(w)}</b></div>
+    <div class="row2"><span>In the trader index</span><b class="${inIdx ? 'yes' : 'no'}">${inIdx ? 'yes' : 'not seen yet'}</b></div>
+    <div class="row2"><span>Eligible for drops</span><b class="${elig ? 'yes' : 'no'}">${elig ? 'yes' : 'no'}</b></div>
+    <div class="row2"><span>Trades seen (90d)</span><b>${inIdx ? 2 + h % 380 : 0}</b></div>
+    <div class="row2"><span>Got pooped on by</span><b>${got.length ? got.map(c => '$' + c.tk).join(', ') : 'nothing yet'}</b></div>`;
+};
+$('lkIn').onkeydown = e => e.key === 'Enter' && $('lkBtn').click();
+
+// ============ launch ============
+$('upIn').onchange = e => { const f = e.target.files[0]; if (!f) return; const b = $('upBox'); b.style.backgroundImage = `url(${URL.createObjectURL(f)})`; b.classList.add('has'); };
+$('socBtn').onclick = () => { $('socs').hidden = !$('socs').hidden; };
+$('lTick').oninput = e => e.target.value = e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, '');
+$('buys').onclick = e => {
+  const b = e.target.closest('.chip'); if (!b) return;
+  $('buys').querySelectorAll('.chip').forEach(c => c.classList.toggle('on', c === b));
+  const v = +b.dataset.v; $('sBuy').textContent = v + ' SOL'; $('sTot').textContent = '~' + (.045 + v).toFixed(3) + ' SOL';
+};
+$('agree').onchange = e => $('launchBtn').disabled = !e.target.checked;
+$('launchBtn').onclick = () => toast("Demo only: launching isn't live yet. No wallet was connected.");
+
+// ============ register ============
+$('caCheck').onclick = async () => {
+  const ca = $('caIn').value.trim(), list = $('caList'); $('caOut').hidden = true; list.innerHTML = '';
+  const step = async (t, bad) => { const li = document.createElement('li'); li.textContent = t; if (bad) li.className = 'bad'; list.appendChild(li); await sleep(30); li.classList.add('on'); await sleep(450); };
+  if (!isAddr(ca)) return step("That doesn't look like a Solana address.", 1);
+  if (!ca.endsWith('pump')) return step('Not a pump.fun coin: pump.fun addresses end in "pump".', 1);
+  $('caCheck').disabled = true;
+  await step('Coin found on-chain'); await step('SOL-paired pump.fun coin'); await step('No freeze authority'); await step('Name and logo read'); await step('Fee wallet created');
+  $('caFw').textContent = wallet(() => (hash(ca + Math.random()) % 1000) / 1000);
+  $('caOut').hidden = false; $('caCheck').disabled = false;
+};
+$('caIn').onkeydown = e => e.key === 'Enter' && $('caCheck').click();
+$('caCopy').onclick = () => { navigator.clipboard?.writeText($('caFw').textContent); toast('Copied. Demo address, do not send SOL to it.'); };
+
+// ============ explore ============
+let exF = 'all', exS = 'reached';
+function paintExplore() {
+  const key = { reached: c => c.reached, holders: c => c.holders, growth: c => c.growth, dist: c => c.dist, new: c => -c.reg }[exS];
+  $('exGrid').innerHTML = COINS.filter(c => exF === 'all' || c.status === exF).sort((a, b) => key(b) - key(a)).map(coinCard).join('');
+}
+$('exChips').onclick = e => { const b = e.target.closest('.chip'); if (!b) return; exF = b.dataset.f; $('exChips').querySelectorAll('.chip').forEach(c => c.classList.toggle('on', c === b)); paintExplore(); };
+$('exSort').onchange = e => { exS = e.target.value; paintExplore(); };
+$('homeCoins').innerHTML = COINS.slice(0, 6).map(coinCard).join('');
+document.addEventListener('click', e => { if (e.target.closest('.cc')) location.hash = '#/network'; });
+
+// ============ leaderboard ============
+let lbR = 'a';
+function paintLb() {
+  const m = { d: .03, w: .2, a: 1 }[lbR];
+  $('lbBody').innerHTML = [...COINS].sort((a, b) => b.reached - a.reached).map((c, i) => `<tr>
+    <td>${i < 3 ? `<span class="medal m${i + 1}">${['1ST', '2ND', '3RD'][i]}</span>` : `<span class="rank">${String(i + 1).padStart(2, '0')}</span>`}</td>
+    <td><div class="cn">${av(c, 's')}<div><b>${c.name}</b><small>$${c.tk}</small></div></div></td>
+    <td class="r">${fmt(c.reached * m)}</td><td class="r">${fmt(c.retained * m)}</td><td class="r">${usd(c.dist * m)}</td><td class="r">${kfmt(c.holders)}</td>
+    <td class="r ${c.growth ? 'up1' : ''}">${c.growth ? '+' + fmt(c.growth) : '0'}</td><td>${badge(c)}</td></tr>`).join('');
+}
+$('lbChips').onclick = e => { const b = e.target.closest('.chip'); if (!b) return; lbR = b.dataset.r; $('lbChips').querySelectorAll('.chip').forEach(c => c.classList.toggle('on', c === b)); paintLb(); };
+
+// ============ network: the holder poopball ============
+const NET = { dots: [], sel: 'all' };
+$('netSel').innerHTML = '<option value="all">All coins</option>' + COINS.map(c => `<option value="${c.i}">$${c.tk}</option>`).join('');
+function buildNet() {
+  const coin = NET.sel === 'all' ? null : COINS[NET.sel];
+  const reachedFrac = coin ? Math.min(.95, .35 + coin.ret * .6) : .83;
+  const r = (s => () => (s = (s * 16807) % 2147483647) / 2147483647)(7 + (coin ? coin.i * 97 : 0));
+  NET.dots = Array.from({ length: 500 }, (_, i) => ({ w: wallet(r), in: r() < reachedFrac, c: coin || COINS[r() * COINS.length | 0], a: r() * 6.28, rr: r(), k: i }));
+  let k = 0; for (const d of NET.dots) if (d.in) d.k = k++;
+  NET.nIn = k; $('nIn').textContent = k; $('nOut').textContent = 500 - k;
+  const reach = coin ? coin.reached : G.total, elig = coin ? Math.round(reach / (.2 + coin.ret * .3)) : 803923;
+  $('nElig').textContent = fmt(elig); $('nReach').textContent = fmt(reach); $('nCov').textContent = (reach / elig * 100).toFixed(1) + '%';
+  $('nRounds').textContent = coin ? (coin.status === 'dist' ? 1 : 0) : COINS.filter(c => c.status === 'dist').length;
+  $('recips').innerHTML = NET.dots.filter(d => d.in).slice(0, 14).map((d, i) => `<div class="rr"><span class="w">${short(d.w)}</span><span class="c">$${d.c.tk}</span><span class="ago">${ago(40 + i * i * 70)} ↗</span></div>`).join('');
+}
+$('netSel').onchange = e => { NET.sel = e.target.value; buildNet(); };
+(() => {
+  const cv = $('netCv'), g = cv.getContext('2d'), tip = $('tip');
+  let mouse = null, hover = null;
+  const sprite = (fill, stroke) => { const c = document.createElement('canvas'); c.width = c.height = 32; const x = c.getContext('2d'); const gr = x.createRadialGradient(12, 11, 2, 16, 16, 15); gr.addColorStop(0, fill[0]); gr.addColorStop(1, fill[1]); x.fillStyle = gr; x.beginPath(); x.arc(16, 16, 14, 0, 7); x.fill(); if (stroke) { x.strokeStyle = stroke; x.lineWidth = 1.5; x.stroke(); } return c; };
+  const sIn = sprite(['#c48a55', '#6e3c16']), sOut = sprite(['#fffaf2', '#efdcc2'], '#dcc2a0');
+  cv.onmousemove = e => { const r = cv.getBoundingClientRect(); mouse = { x: e.clientX - r.left, y: e.clientY - r.top, cx: e.clientX, cy: e.clientY }; };
+  cv.onmouseleave = () => { mouse = null; tip.style.display = 'none'; };
+  function frame(t) {
+    requestAnimationFrame(frame);
+    if (cv.offsetParent === null) return;
+    const dpr = devicePixelRatio || 1, W = cv.clientWidth, Ht = cv.clientHeight;
+    if (cv.width !== W * dpr) { cv.width = W * dpr; cv.height = Ht * dpr; }
+    g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, Ht);
+    const cx = W / 2, cy = Ht / 2, R = Math.min(W, Ht) * .36, spin = t / 9000, ds = R * .085;
+    let best = null, bd = 1e9;
+    for (const d of NET.dots) {
+      let x, y;
+      if (d.in) { const rr = R * Math.sqrt((d.k + .5) / NET.nIn), a = d.k * 2.39996 + spin; x = cx + rr * Math.cos(a); y = cy + rr * Math.sin(a) * .98; }
+      else { const a = d.a + t / 30000, rr = R * (1.12 + d.rr * .3); x = cx + rr * Math.cos(a); y = cy + rr * Math.sin(a) * .8; }
+      d.x = x; d.y = y;
+      if (mouse) { const dd = (x - mouse.x) ** 2 + (y - mouse.y) ** 2; if (dd < bd) { bd = dd; best = d; } }
+    }
+    hover = best && bd < (ds * 1.6) ** 2 ? best : null;
+    g.save(); g.beginPath(); g.arc(cx, cy, R * 1.04, 0, 7); g.fillStyle = 'rgba(140,82,38,.08)'; g.fill(); g.restore();
+    for (const d of NET.dots) { const s = d === hover ? ds * 1.8 : ds; g.drawImage(d.in ? sIn : sOut, d.x - s, d.y - s, s * 2, s * 2); }
+    if (hover && mouse) { tip.style.display = 'block'; tip.style.left = mouse.cx + 'px'; tip.style.top = mouse.cy + 'px'; tip.textContent = `${short(hover.w)} · ${hover.in ? 'got $' + hover.c.tk : 'not reached yet'}`; }
+    else tip.style.display = 'none';
+  }
+  requestAnimationFrame(frame);
+})();
+
+// ============ footer, top bar ============
+document.querySelectorAll('[data-foot]').forEach(f => f.innerHTML = `<a class="logo" href="#/"><span class="pb"></span>poopball</a>
+  <span>Demo build · simulated data · not financial advice. Nothing here promises volume, price or holders.</span>
+  <span><a href="#/how">How it works</a> · <a href="#/register">Register</a> · <a href="#/leaderboard">Leaderboard</a></span>`);
+$('caBtn').onclick = () => toast('$POOPBALL is not launched yet. The CA goes here on launch day.');
+$('xBtn').onclick = () => toast('X account coming with the launch.');
+$('burger').onclick = () => $('side').classList.toggle('open');
+
+// ============ router ============
+function route() {
+  const r = location.hash.replace(/^#\/?/, '').split('/')[0];
+  const known = ['', 'launch', 'register', 'explore', 'network', 'leaderboard', 'how'];
+  const page = known.includes(r) ? r : '';
+  document.querySelectorAll('.page').forEach(p => p.classList.toggle('on', p.dataset.page === page));
+  document.querySelectorAll('#nav a').forEach(a => a.classList.toggle('on', a.dataset.r === page));
+  $('side').classList.remove('open');
+  document.title = (page ? page[0].toUpperCase() + page.slice(1) + ' · ' : '') + 'poopball · feed it fees, it poops holders';
+  scrollTo(0, 0);
+  if (page === 'explore') paintExplore();
+  if (page === 'leaderboard') paintLb();
+  if (page === 'network' && !NET.dots.length) buildNet();
+}
+addEventListener('hashchange', route);
+route(); paintG(); paintFeed();
+requestAnimationFrame(() => requestAnimationFrame(() => document.body.classList.add('ready')));
+setInterval(() => { if (Math.random() < .5) addHolders(1 + (Math.random() * 3 | 0)); }, 2500);
+</script>
+</body>
+</html>
